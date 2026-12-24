@@ -6,7 +6,7 @@ from fontTools.ttLib import TTFont
 from PIL import Image
 sys.stdout.reconfigure(encoding="utf-8")
 R = pathlib.Path(__file__).parent; S = R/"site"; CU = R.parent/"khoithinh2-landing"/"assets"
-URL = (sys.argv[1] if len(sys.argv) > 1 else "https://khoithinh2.n4.tinhgon.xyz").rstrip("/")
+URL = (sys.argv[1] if len(sys.argv) > 1 else "https://khoithinh2.vn").rstrip("/")
 MAP = "https://www.google.com/maps/dir/?api=1&amp;destination=Kh%C3%B4i%20Th%E1%BB%8Bnh%202%2C%20159%20Ph%E1%BA%A1m%20V%C4%83n%20%C4%90%E1%BB%93ng%2C%20Long%20Hoa%2C%20T%C3%A2y%20Ninh"
 BANDO = MAP.replace("dir/?api=1&amp;destination=", "search/?api=1&amp;query=")
 ZALO = "https://zalo.me/3329908074667626624"  # Zalo OA "Cửa hàng Khôi Thịnh 2"

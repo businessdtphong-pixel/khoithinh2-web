@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://khoithinh2.n4.tinhgon.xyz/sitemap.xml
+Sitemap: https://khoithinh2.vn/sitemap.xml
