@@ -13,17 +13,17 @@ BANDO = MAP.replace("dir/?api=1&amp;destination=", "search/?api=1&amp;query=")
 ZALO = "https://zalo.me/3329908074667626624"  # Zalo OA "Cửa hàng Khôi Thịnh 2"
 # Mẫu còn hàng theo KiotViet ngày 23/12/2026. Hết hàng thì xóa dòng đó rồi chạy lại.
 GIAY = [
- ("9189", "9189", "Giày tây cột dây, đen", "Đôi giày dành cho những ngày quan trọng. Thân đen, mũi trơn đánh bóng, cột dây gọn gàng.", ["Một đôi 9189 đen đặt cạnh nhau", "Hai chiếc 9189 đen nhìn nghiêng"]),
- ("c5387", "C5387", "Giày tây đôn cột dây, đen", "Cao hơn một chút, tự tin hơn nhiều. Dáng cột dây mũi trơn, thêm hàng lỗ nhỏ bên hông cho đỡ đơn điệu.", ["Một đôi C5387 đen", "Cận cảnh dây và đường may C5387", "Mặt đế C5387"]),
- ("c5386", "C5386", "Giày tây đôn xỏ chân, đen", "Muốn cao thêm mà ngại cột dây thì chọn đôi này. Xỏ chân là đi, lót trong in tên Khôi Thịnh 2.", ["Một đôi C5386 đen", "C5386 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Mặt giày và mặt đế C5386"]),
- ("r0815", "R0815", "Giày mọi, nâu", "Xỏ vào là đi. Màu nâu ấm, mặt có vân, mang với quần kaki rất hợp.", ["Một đôi R0815 nâu", "R0815 nâu nhìn từ trên chếch xuống", "Hai chiếc R0815 nâu nhìn nghiêng"]),
- ("r0555", "R0555", "Giày mọi, đen", "Màu đen dễ phối, đi làm hay đi chơi đều ổn. Chỉ may nổi quanh mũi, mặt đế chia ô vuông.", ["Một đôi R0555 đen", "R0555 đen nhìn từ trên", "Mặt giày và mặt đế chia ô của R0555"]),
- ("b221", "B221", "Sapo, nâu", "Bước ra ngoài thật nhanh mà vẫn chỉn chu. Sapo nâu hở gót, chỉ may nổi quanh mũi, lót in tên Khôi Thịnh 2.", ["Một đôi sapo B221 nâu", "B221 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh mũi giày B221"]),
- ("b222", "B222", "Sapo khóa ngang, đen", "Điểm nhấn nằm ở chiếc khóa ngang cùng màu. Sapo đen hở gót, nhìn gọn mà vẫn có nét riêng.", ["Sapo B222 đen nhìn nghiêng", "B222 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh khóa ngang B222"]),
- ("b198", "B198", "Sapo trơn, nâu", "Càng trơn càng dễ mang. Sapo nâu hở gót, chỉ may nổi quanh mũi. Tiệm có thêm màu đen.", ["Một đôi sapo B198 nâu", "B198 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh đường may B198"]),
+ ("9189", "9189", "Giày Derby, đen", "Đôi giày dành cho những ngày quan trọng. Thân đen, mũi trơn đánh bóng, cột dây gọn gàng.", ["Một đôi 9189 đen đặt cạnh nhau", "Hai chiếc 9189 đen nhìn nghiêng"]),
+ ("c5387", "C5387", "Giày Derby tăng chiều cao, đen", "Cao hơn một chút, tự tin hơn nhiều. Dáng Derby mũi trơn, thêm hàng lỗ nhỏ bên hông cho đỡ đơn điệu.", ["Một đôi C5387 đen", "Cận cảnh dây và đường may C5387", "Mặt đế C5387"]),
+ ("c5386", "C5386", "Giày tăng chiều cao xỏ chân, đen", "Muốn cao thêm mà ngại cột dây thì chọn đôi này. Xỏ chân là đi, lót trong in tên Khôi Thịnh 2.", ["Một đôi C5386 đen", "C5386 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Mặt giày và mặt đế C5386"]),
+ ("r0815", "R0815", "Giày lười, nâu", "Xỏ vào là đi. Màu nâu ấm, mặt có vân, mang với quần kaki rất hợp.", ["Một đôi R0815 nâu", "R0815 nâu nhìn từ trên chếch xuống", "Hai chiếc R0815 nâu nhìn nghiêng"]),
+ ("r0555", "R0555", "Giày lười, đen", "Màu đen dễ phối, đi làm hay đi chơi đều ổn. Chỉ may nổi quanh mũi, mặt đế chia ô vuông.", ["Một đôi R0555 đen", "R0555 đen nhìn từ trên", "Mặt giày và mặt đế chia ô của R0555"]),
+ ("b221", "B221", "Dép sục (Mule), nâu", "Bước ra ngoài thật nhanh mà vẫn chỉn chu. Dép sục nâu hở gót, chỉ may nổi quanh mũi, lót in tên Khôi Thịnh 2.", ["Một đôi dép sục B221 nâu", "B221 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh mũi giày B221"]),
+ ("b222", "B222", "Dép sục (Mule) khóa ngang, đen", "Điểm nhấn nằm ở chiếc khóa ngang cùng màu. Dép sục đen hở gót, nhìn gọn mà vẫn có nét riêng.", ["Dép sục B222 đen nhìn nghiêng", "B222 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh khóa ngang B222"]),
+ ("b198", "B198", "Dép sục (Mule) trơn, nâu", "Càng trơn càng dễ mang. Dép sục nâu hở gót, chỉ may nổi quanh mũi. Cửa hàng có thêm màu đen.", ["Một đôi dép sục B198 nâu", "B198 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh đường may B198"]),
 ]
 CHAN = [("c5387", "Người mẫu mang C5387 với quần tây đen"), ("r0815", "Người mẫu mang R0815 nâu với quần kaki, thấy mặt đế"), ("c5386", "Người mẫu mang C5386 với quần tây đen"), ("r0555", "Người mẫu mang R0555 đen với quần kaki")]
-TIEM = [("giay-tay", "Giày tây, giày mọi", "Kệ giày mọi nam màu kem, đen, nâu"), ("sapo", "Sapo", "Kệ sapo nam đen, xám, nâu"), ("dep-nam", "Dép nam", "Kệ dép quai ngang nam"), ("sneaker", "Sneaker", "Tường đỏ trưng bày sneaker"), ("cao-got", "Cao gót, sandal", "Kệ cao gót và sandal nữ"), ("bup-be", "Búp bê, giày quai", "Kệ giày búp bê và giày quai cài nữ"), ("be-gai", "Giày bé gái", "Kệ giày bé gái có nơ và quai cài")]
+TIEM = [("giay-tay", "Giày tây, giày lười", "Kệ giày lười nam màu kem, đen, nâu"), ("sapo", "Dép sục (Mule)", "Kệ dép sục nam đen, xám, nâu"), ("dep-nam", "Dép nam", "Kệ dép quai ngang nam"), ("sneaker", "Sneaker", "Tường đỏ trưng bày sneaker"), ("cao-got", "Cao gót, sandal", "Kệ cao gót và sandal nữ"), ("bup-be", "Búp bê, giày quai", "Kệ giày búp bê và giày quai cài nữ"), ("be-gai", "Giày bé gái", "Kệ giày bé gái có nơ và quai cài")]
 # Bộ sưu tập giày cưới 2026: mỗi bộ là một cặp (hoặc một mẫu) kèm mọi ảnh của nó, c = chung đôi, r = chú rể, d = cô dâu
 CUOI = [
  ("Giày tây đen bóng xỏ chân, cao gót kem thắt nơ", "c6422 c6421 d6427"),
@@ -39,10 +39,10 @@ CUOI = [
 # Trang giày cưới: mỗi bộ hai ảnh (ảnh lớn, ảnh nhỏ), theo đúng thứ tự CUOI
 ANH_BO = "c6422 d6427,c6430 c6428,c6437 r6442,c6450 d6454,c6462 c6464,c6472 c6473,c6485 c6479,c6488 r6497,r6500 r6498".split(",")
 # Các kiểu giày tây ở trang chính: tên kiểu, câu giới thiệu, mẫu mở ra khi bấm
-KIEU = [("Cột dây", "Chỉn chu cho những ngày quan trọng", "9189"), ("Giày đôn", "Cao hơn một chút, tự tin hơn nhiều", "c5386"), ("Giày mọi", "Xỏ vào là đi, hợp với quần kaki", "r0815"), ("Sapo", "Ra ngoài thật nhanh mà vẫn gọn gàng", "b221")]
+KIEU = [("Derby - Oxford", "Chỉn chu cho những ngày quan trọng", "9189"), ("Giày tăng chiều cao", "Cao hơn một chút, tự tin hơn nhiều", "c5386"), ("Giày lười", "Xỏ vào là đi, hợp với quần kaki", "r0815"), ("Dép sục (Mule)", "Ra ngoài thật nhanh mà vẫn gọn gàng", "b221")]
 DIEM, SO_DG = "4,9", "450"  # Google Maps ngày 24/12/2026: 4,9 sao, 459 đánh giá. Điểm đổi thì sửa ở đây.
 SAO = f'<p class="sao"><a href="{BANDO}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.2L12 18l-6.300 3.500 1.300-7.200-5.200-5 7.100-.9z"/></svg>{DIEM} sao, hơn {SO_DG} đánh giá trên Google</a></p>'
-GA = "G-D9H596G532"  # Google Analytics của tiệm, chỉ tải sau khi khách đồng ý (src/do.js)
+GA = "G-D9H596G532"  # Google Analytics của cửa hàng, chỉ tải sau khi khách đồng ý (src/do.js)
 # Trang chính sách: thứ tự này dùng cho mục lục và chân trang của cả ba trang
 CS = [("bao-mat", "Chính sách bảo mật"), ("than-thiet", "Chương trình khách hàng thân thiết"), ("bao-hanh", "Chính sách bảo hành"), ("doi-hang", "Chính sách đổi sản phẩm"), ("hau-mai", "Chế độ hậu mãi"), ("van-chuyen", "Chính sách vận chuyển và giao nhận"), ("thanh-toan", "Chính sách thanh toán")]
 DC = "159 Phạm Văn Đồng, phường Long Hoa (thị xã Hòa Thành cũ), Tây Ninh"

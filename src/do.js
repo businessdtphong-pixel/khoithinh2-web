@@ -41,7 +41,7 @@
     if (o) return;
     o = document.createElement('div');
     o.className = 'xp'; o.setAttribute('role', 'region'); o.setAttribute('aria-label', 'Xin phép dùng cookie');
-    o.innerHTML = '<p>Cho tiệm dùng cookie của Google để đếm lượt xem trang nhé? <a href="chinh-sach.html#cookie">Tìm hiểu</a></p><button type="button" class="nut nut-vien">Không</button><button type="button" class="nut nut-vien">Đồng ý</button>';
+    o.innerHTML = '<p>Cho Khôi Thịnh 2 dùng cookie của Google để đếm lượt xem trang nhé? <a href="chinh-sach.html#cookie">Tìm hiểu</a></p><button type="button" class="nut nut-vien">Không</button><button type="button" class="nut nut-vien">Đồng ý</button>';
     const [k, c] = o.querySelectorAll('button');
     k.onclick = () => dong(false); c.onclick = () => dong(true);
     document.querySelector('.skip').after(o); document.body.classList.add('co-xp');
