@@ -120,14 +120,17 @@ footer ul{margin:0;padding:0;list-style:none;columns:2;column-gap:clamp(32px,4vw
 .ls-lon{font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.4;font-weight:600;margin-block:.6em;max-width:24ch}
 .ls-goc img{width:100%;height:100%;min-height:min(78svh,46vw);object-fit:cover;object-position:62% center}
 .ls-doi{background:var(--tuong);padding:clamp(56px,8vw,120px) var(--le)}
-.ls-doi > p{max-width:52ch;font-size:1.1rem}
+.ls-doi h2{font-size:clamp(2rem,4.3vw,4.1rem);line-height:1.24;max-width:24em}
+.ls-doi small{display:block;font:600 1rem/1.4 "Be Vietnam Pro",system-ui,sans-serif;margin-bottom:.35em}
+.ls-doi > p{max-width:58ch;font-size:1.1rem}
 .ls-doi table{width:100%;border-collapse:collapse;margin-block:clamp(24px,3.4vw,48px);table-layout:fixed}
 .ls-doi th,.ls-doi td{text-align:left;font-weight:400;padding:.45em .5em .35em 0;vertical-align:baseline}
-.ls-doi thead th,.ls-doi tbody th{color:var(--xam);font-size:1rem}
+.ls-doi thead th{vertical-align:bottom;padding-right:1.2em}.ls-doi thead th,.ls-doi tbody th{color:var(--xam);font-size:1rem}
 .ls-doi tr > :first-child{width:18%}
 .ls-doi tbody tr{border-top:2px solid var(--muc)}
 .ls-doi tbody td{font:900 clamp(1.5rem,3.7vw,3.5rem)/1.2 var(--to);color:#767A80}.ls-doi tbody td:last-child{color:var(--do)}
 .ls-doi td span{white-space:nowrap}
+@media (min-width:801px){.ls-doi tbody tr:last-child > *{vertical-align:bottom}.ls-doi tbody tr:last-child > th{padding-bottom:1em}}
 .ls-hang{padding-top:clamp(56px,8vw,120px)}
 .ls-hang-chu{display:grid;grid-template-columns:3fr 2fr;gap:16px var(--le);align-items:end;padding:0 var(--le) clamp(24px,3.4vw,48px)}
 .ls-hang-chu p{font-size:1.1rem;max-width:44ch}
