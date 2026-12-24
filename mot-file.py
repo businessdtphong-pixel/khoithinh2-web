@@ -3,7 +3,7 @@ import re, base64, json, pathlib, sys
 sys.stdout.reconfigure(encoding="utf-8")
 R = pathlib.Path(__file__).parent; S = R/"site"
 MIME = {".webp": "image/webp", ".svg": "image/svg+xml", ".woff2": "font/woff2"}
-uri = lambda p: f"data:{MIME[pathlib.Path(p).suffix]};base64," + base64.b64encode((S/p).read_bytes()).decode()
+uri = lambda p: f"data:{MIME[pathlib.Path(p.split("?")[0]).suffix]};base64," + base64.b64encode((S/p.split("?")[0]).read_bytes()).decode()
 h, css, js = ((S/f).read_text(encoding="utf-8") for f in ("index.html", "style.css", "app.js"))
 h = re.sub(r'<link rel="(canonical|preload)"[^>]*>\n', "", h); h = re.sub(r'<meta property="og:[^>]*>\n', "", h)
 h = re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", h)
