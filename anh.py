@@ -30,7 +30,7 @@ def save(im, name, widths, q=80):
 
 # mép trên bắt sáng gần bằng nền: cần ngưỡng sát hơn và vùng tìm rộng hơn
 NGUONG = {"b198": .965, "c5386": .95}; TIM = {"b198": 221, "c5386": 121}
-VIEN = {1200: 6, 360: 3.6}  # bề dày viền trắng quanh giày, tính theo px của từng cỡ ảnh
+VIEN = {1200: 6, 400: 4}  # (trình duyệt giữ ảnh rất lâu: đổi hình thì phải đổi tên tệp) bề dày viền trắng quanh giày, tính theo px của từng cỡ ảnh
 E = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
 
 def tach(job):

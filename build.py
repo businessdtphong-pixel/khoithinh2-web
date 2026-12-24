@@ -36,7 +36,7 @@ CUOI = [
 e = html.escape
 def lon(m):
     f = max(S.glob(f"img/ke-{m}-*.webp"), key=lambda p: int(p.stem.split("-")[-1])); return f"img/{f.name}", *Image.open(f).size
-def nho(m): return Image.open(S/f"img/ke-{m}-360.webp").size
+def nho(m): return Image.open(S/f"img/ke-{m}-400.webp").size
 
 def alt_cuoi(t, k): a = t.split(", "); return t if k == "c" or len(a) < 2 else a[0] if k == "r" else a[1][0].upper()+a[1][1:]
 cuoi = "".join(f'<li><h3>{e(t)}</h3><div>' + "".join(f'<img src="img/cuoi-{f[1:]}-960.webp" srcset="img/cuoi-{f[1:]}-480.webp 480w, img/cuoi-{f[1:]}-960.webp 960w" sizes="(max-width:800px) 78vw, 56vh" width="960" height="1280" loading="lazy" alt="{e(alt_cuoi(t, f[0]))}, ảnh {i+1}">' for i, f in enumerate(fs.split())) + "</div></li>" for t, fs in CUOI)
@@ -44,7 +44,7 @@ assert sorted(f[1:] for _, fs in CUOI for f in fs.split()) == sorted(p.stem.spli
 data = {}
 for m, ma, ten, mota, alts in GIAY:
     f, w, h = lon(m); data[m] = dict(ma=ma, ten=ten, mota=mota, lon=f, w=w, h=h, goc=[[f"goc-{m}-{i+1}", a] for i, a in enumerate(alts)])
-ke = "".join('<button type="button" data-chon="{0}" aria-pressed="{1}" aria-label="{2}, {3}"><img src="img/ke-{0}-360.webp" width="{4}" height="{5}" alt=""><span>{2}</span></button>'.format(m, str(m == "c5387").lower(), ma, e(ten), *nho(m)) for m, ma, ten, _, _ in GIAY)
+ke = "".join('<button type="button" data-chon="{0}" aria-pressed="{1}" aria-label="{2}, {3}"><img src="img/ke-{0}-400.webp" width="{4}" height="{5}" alt=""><span>{2}</span></button>'.format(m, str(m == "c5387").lower(), ma, e(ten), *nho(m)) for m, ma, ten, _, _ in GIAY)
 goc = "".join(f'<figure><img src="img/{f}-1000.webp" srcset="img/{f}-560.webp 560w, img/{f}-1000.webp 1000w" sizes="(max-width:800px) 82vw, 34vw" width="1000" height="1000" loading="lazy" alt="{e(a)}"></figure>' for f, a in data["c5387"]["goc"])
 chan = "".join(f'<a href="#xem-ky" data-chon="{m}"><img src="img/chan-{m}-900.webp" srcset="img/chan-{m}-500.webp 500w, img/chan-{m}-900.webp 900w" sizes="(max-width:800px) 50vw, 25vw" width="900" height="900" loading="lazy" alt="{e(a)}"><span>Xem kỹ {data[m]["ma"]}</span></a>' for m, a in CHAN)
 ds = "".join(f'<li><a href="#quay-{m}">{e(t)}</a></li>' for m, t, _ in TIEM)
