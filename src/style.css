@@ -53,6 +53,9 @@ a{color:inherit;text-underline-offset:.2em}
 /* điểm Google */
 .sao a{display:inline-flex;align-items:center;gap:.45em;font-weight:600;padding:.5em 0}.sao svg{width:1.15em;height:1.15em;fill:currentColor;flex:none}
 .noi .sao{margin-top:.2rem}
+/* địa chỉ và giờ mở cửa ở đầu trang, bấm là chỉ đường */
+.ghe a{display:inline-grid;grid-template-columns:auto 1fr;align-items:center;gap:.6em;padding:.35em 0;text-decoration:none;line-height:1.4}.ghe svg{width:1.6em;height:1.6em;fill:currentColor}.ghe b{display:block;font-weight:600}.ghe a > span > span{text-decoration:underline;text-underline-offset:.2em}
+.cuoi-chu p.ghe,.nh-dau div > p.ghe{font-size:1rem;margin:.1rem 0 0;max-width:none}
 
 /* các kiểu giày tây */
 .gt{display:grid;grid-template-columns:5fr 7fr;gap:28px var(--le);padding:clamp(56px,8vw,120px) var(--le) 0}
@@ -158,6 +161,10 @@ footer ul{margin:0;padding:0;list-style:none;columns:2;column-gap:clamp(32px,4vw
 footer .ct-hang ul{columns:1}
 .day{display:none}
 
+/* trang báo link cũ */
+.loi{background:var(--do);color:#fff;padding:clamp(36px,7vw,104px) var(--le) clamp(40px,6vw,88px)}.loi h1{font-size:min(8.2vw,15svh);line-height:1.16}.loi h1 span{display:block}
+.loi p{font-size:1.2rem;max-width:44ch;margin-top:1rem;text-wrap:pretty}.loi p.ghe{font-size:1.05rem}.loi .nut-hang{margin-top:1.4rem}.loi :focus-visible{outline-color:#fff}
+
 /* ô xin phép cookie: đứng yên ở góc, không hiệu ứng, không đẩy nội dung; hai nút ngang nhau */
 .xp{position:fixed;right:16px;bottom:16px;z-index:21;width:min(33rem,calc(100vw - 32px));display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;background:#fff;color:var(--muc);border:2px solid var(--muc);padding:10px 10px 10px 16px}
 .xp p{font-size:.94rem;line-height:1.4;padding-right:8px}.xp a{white-space:nowrap}.xp .nut{min-height:44px;padding:.4em 1em;font-size:.94rem;background:#fff}.xp .nut:hover{background:var(--muc)}
@@ -247,7 +254,8 @@ html:has(body.trang-cs){scroll-behavior:auto}
   .chan-hang{grid-template-columns:1fr 1fr}
   .xp{left:0;right:0;bottom:calc(67px + env(safe-area-inset-bottom));width:auto;border-width:2px 0 0;padding:8px 12px 8px var(--le);gap:6px}.xp p{font-size:.86rem;line-height:1.35;padding-right:2px}.xp .nut{padding-inline:.75em;font-size:.9rem}
   body.co-xp{padding-bottom:calc(141px + env(safe-area-inset-bottom))}
-  .noi .sao{grid-column:1/-1;order:3;margin-top:-8px;font-size:.95rem}
+  .noi .sao{grid-column:1/-1;order:3;margin-top:-8px;font-size:.95rem}.noi .ghe{grid-column:1/-1;order:-1;font-size:min(.95rem,4vw);margin-top:-4px}.nh-dau div > p.ghe,.cuoi-chu p.ghe{font-size:min(1rem,4vw)}
+  .loi h1{font-size:min(9.4vw,5rem)}.loi p{font-size:1.08rem}.loi p.ghe{font-size:min(1rem,4vw)}
   .nh-dau{grid-template-columns:1fr;min-height:0}.nh-dau h1{font-size:min(14.6vw,7rem)}.nh-dau figure{aspect-ratio:1}.nh-giay-tay .nh-dau figure{aspect-ratio:3/2}.nh-dau > div{padding:20px var(--le) 26px}.nh-dau div > p{font-size:1.08rem}
   .nh-kieu-chu{grid-template-columns:1fr}.nh-kieu ul,.nh-giay-tay .nh-kieu ul{grid-template-columns:1fr 1fr;gap:28px 12px}.nh-giay-bata .nh-kieu ul,.nh-tui-xach .nh-kieu ul{grid-template-columns:1fr}
   .trang-nh .nh-kieu figcaption{font-size:min(5.2vw,1.5rem)}.nh-kieu li > p{font-size:.97rem;line-height:1.45}
@@ -263,7 +271,7 @@ html:has(body.trang-cs){scroll-behavior:auto}
   .mat-tien{height:auto;aspect-ratio:4/3;margin-top:0;object-position:52% center}
   .toi-luoi{grid-template-columns:1fr}.toi-luoi > img{aspect-ratio:1;height:auto}
   dl div{grid-template-columns:7.5rem 1fr}
-  .day{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1.4fr .8fr 1.2fr;gap:8px;background:#fff;border-top:1px solid var(--vach);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}.day .nut{padding-inline:.4em;font-size:.96rem}
+  .day{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1.4fr 1.2fr .8fr;gap:8px;background:#fff;border-top:1px solid var(--vach);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}.day .nut{padding-inline:.4em;font-size:.96rem}
 }
 @media (max-width:400px){.logo img{height:29px}.dau nav{gap:12px;font-size:.9rem}}
 @media (max-aspect-ratio:1/1){.ke{min-height:0}.doi-lon{height:auto;aspect-ratio:1200/690;margin-top:12px}}

@@ -15,3 +15,10 @@
 Giày tây, giày nữ, giày bata, túi xách: chữ và ảnh nằm trong `nhom.py`, khung trang ở `src/nhom.html`. Sửa xong chạy `python build.py`.
 
 `site/google28e8a1707a0c7fef.html` là tệp xác minh Google Search Console: giữ nguyên tên và nội dung, không xóa (xóa là mất quyền xác minh).
+
+## Đầu trang, link cũ, bảo mật
+
+- Dòng địa chỉ và giờ mở cửa: `GHE` trong `build.py`, giờ tự đổi bằng `src/do.js`. Ngày cửa hàng nghỉ (Tết...) ghi vào `NGHI`, ví dụ `["2027-02-06"]`, rồi build lại. Đổi giờ mở cửa thì sửa cả `GHE`, `MO`/`DONG` trong `src/do.js` và các bảng giờ trong `src/`.
+- Link web KiotViet cũ (`/c/...`) chuyển về trang cùng loại: bảng `$link_cu` trong `nginx.conf`. Link không khớp hiện `src/404.html`.
+- Các lớp chặn trình duyệt nằm trong `nginx.conf`. Thêm công cụ ngoài (pixel, bản đồ nhúng...) thì phải thêm tên miền của nó vào Content-Security-Policy, nếu không trình duyệt sẽ chặn.
+- Xem thử ở máy với đúng các luật trên: `python xem.py`.

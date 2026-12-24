@@ -42,6 +42,11 @@ ANH_BO = "c6422 d6427,c6430 c6428,c6437 r6442,c6450 d6454,c6462 c6464,c6472 c647
 KIEU = [("Derby - Oxford", "Chỉn chu cho những ngày quan trọng", "9189"), ("Giày tăng chiều cao", "Cao hơn một chút, tự tin hơn nhiều", "c5386"), ("Giày lười", "Xỏ vào là đi, hợp với quần kaki", "r0815"), ("Dép sục (Mule)", "Ra ngoài thật nhanh mà vẫn gọn gàng", "b221")]
 DIEM, SO_DG = "4,9", "450"  # Google Maps ngày 24/12/2026: 4,9 sao, 459 đánh giá. Điểm đổi thì sửa ở đây.
 SAO = f'<p class="sao"><a href="{BANDO}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.2L12 18l-6.300 3.500 1.300-7.200-5.200-5 7.100-.9z"/></svg>{DIEM} sao, hơn {SO_DG} đánh giá trên Google</a></p>'
+# Dòng địa chỉ và giờ ở đầu trang: bấm vào là chỉ đường. Giờ đổi theo lúc khách xem (src/do.js), ngày nghỉ ghi dạng "2027-02-06".
+NGHI = []
+GHE = f'<p class="ghe"><a href="{MAP}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.200a2.700 2.700 0 1 1 0-5.400 2.700 2.700 0 0 1 0 5.400z"/></svg><span><b data-gio>Mở cửa 08:00 đến 21:30</b> <span>159 Phạm Văn Đồng, Long Hoa, Tây Ninh</span></span></a></p>'
+# Thanh nút dưới màn hình điện thoại: nút chính là Chỉ đường, vì mục tiêu là khách tới cửa hàng
+DAY = f'<nav class="day" aria-label="Liên hệ nhanh"><a class="nut nut-do" href="{MAP}" target="_blank" rel="noopener">Chỉ đường</a><a class="nut nut-vien" href="{ZALO}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="nut nut-vien" href="tel:0868689334">Gọi</a></nav>'
 GA = "G-D9H596G532"  # Google Analytics của cửa hàng, chỉ tải sau khi khách đồng ý (src/do.js)
 # Trang chính sách: thứ tự này dùng cho mục lục và chân trang của cả ba trang
 CS = [("bao-mat", "Chính sách bảo mật"), ("than-thiet", "Chương trình khách hàng thân thiết"), ("bao-hanh", "Chính sách bảo hành"), ("doi-hang", "Chính sách đổi sản phẩm"), ("hau-mai", "Chế độ hậu mãi"), ("van-chuyen", "Chính sách vận chuyển và giao nhận"), ("thanh-toan", "Chính sách thanh toán")]
@@ -87,22 +92,24 @@ for g in TRANG:
     for a, b in {"TITLE": e(g["title"]), "DESC": e(g["desc"]), "MAU": g["mau"], "TEP": g["tep"], "TEN": g["ten"], "H1": g["h1"], "LEAD": e(g["lead"]), "NUT": g["nut"], "ANH_DAU": anh(g["anh"], g["alt"], "(max-width:800px) 100vw, 46vw", True), "TAG": e(g["tag"]), "H2": g["h2"], "P2": e(g["p2"]), "KIEU": k, "H2_MEO": g["h2_meo"], "MEO": "".join(f"<div><dt>{e(q)}</dt><dd>{e(d)}</dd></div>" for q, d in g["meo"]), "DT_DOI": g["dt"], "ANH_TOI": anh(g["toi"][0], g["toi"][1], "(max-width:800px) 100vw, 50vw"), "BON": bon(g["tep"]), "MAP": MAP, "URL": URL, "V": "@@V@@"}.items(): x = x.replace(f"%%{a}%%", b)
     nh[g["tep"]] = x
 
-css = (R/"src/style.css").read_text(encoding="utf-8"); js = (R/"src/app.js").read_text(encoding="utf-8"); dem = (R/"src/do.js").read_text(encoding="utf-8").replace("%%GA%%", GA)
+css = (R/"src/style.css").read_text(encoding="utf-8"); js = (R/"src/app.js").read_text(encoding="utf-8"); dem = (R/"src/do.js").read_text(encoding="utf-8").replace("%%GA%%", GA).replace("%%NGHI%%", json.dumps(NGHI))
 RG = {"vietnamese": "U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB", "latin": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212"}
 css = css.replace("%%BVP%%", "\n".join(f'@font-face{{font-family:"Be Vietnam Pro";src:url(fonts/bvp-{w}-{k}.woff2) format("woff2");font-weight:{w};font-display:swap;unicode-range:{u}}}' for w in (400, 600) for k, u in RG.items()))
 h = (R/"src/index.html").read_text(encoding="utf-8"); ls = (R/"src/lich-su.html").read_text(encoding="utf-8"); cs = (R/"src/chinh-sach.html").read_text(encoding="utf-8"); gc = (R/"src/giay-cuoi.html").read_text(encoding="utf-8")
 assert re.findall(r'<section id="([^"]+)">\n  <h2>([^<]+)', cs) == CS, "mục lục lệch với trang chính sách"
-h, ls, cs, gc = (x.replace("%%CHAN_TRANG%%", CHAN_TRANG).replace("%%ZALO%%", ZALO).replace("%%BANDO%%", BANDO).replace("%%SAO%%", SAO).replace("%%DIEM%%", DIEM).replace("%%SO_DG%%", SO_DG).replace("%%SO_CUOI%%", str(len(CUOI))).replace("%%DC%%", DC).replace("%%BON%%", bon("giay-cuoi")) for x in (h, ls, cs, gc)); nh = {k: x.replace("%%CHAN_TRANG%%", CHAN_TRANG).replace("%%ZALO%%", ZALO).replace("%%BANDO%%", BANDO).replace("%%SAO%%", SAO).replace("%%DC%%", DC) for k, x in nh.items()}; cao = lambda n: str(Image.open(S/"img"/n).height)
+h, ls, cs, gc = (x.replace("%%CHAN_TRANG%%", CHAN_TRANG).replace("%%ZALO%%", ZALO).replace("%%BANDO%%", BANDO).replace("%%SAO%%", SAO).replace("%%DIEM%%", DIEM).replace("%%SO_DG%%", SO_DG).replace("%%SO_CUOI%%", str(len(CUOI))).replace("%%DC%%", DC).replace("%%GHE%%", GHE).replace("%%DAY%%", DAY).replace("%%BON%%", bon("giay-cuoi")) for x in (h, ls, cs, gc)); nh = {k: x.replace("%%CHAN_TRANG%%", CHAN_TRANG).replace("%%ZALO%%", ZALO).replace("%%BANDO%%", BANDO).replace("%%SAO%%", SAO).replace("%%DC%%", DC).replace("%%GHE%%", GHE).replace("%%DAY%%", DAY) for k, x in nh.items()}; cao = lambda n: str(Image.open(S/"img"/n).height)
 for k, x in {"MAP": MAP, "URL": URL, "V": "@@V@@", "H_CD": cao("ls-chinh-dien-2000.webp"), "H_GD": cao("ls-goc-duong-1400.webp"), "H_BH": cao("ls-bang-hieu-1400.webp")}.items(): ls = ls.replace(f"%%{k}%%", x)
 for k, x in {"BO": bo, "MAP": MAP, "URL": URL, "V": "@@V@@"}.items(): gc = gc.replace(f"%%{k}%%", x)
 for k, x in {"BANDO_LD": BANDO.replace("&amp;", "&"), "KE": ke, "KIEU": kieu, "CUOI": cuoi, "MOTA": e(data["c5387"]["mota"]), "GOC": goc, "CHAN": chan, "DS": ds, "TIEM": tiem, "MAP": MAP, "URL": URL, "V": "@@V@@", "KE_C5387": lon("c5387")[0], "DATA": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}.items(): h = h.replace(f"%%{k}%%", x)
 for k, x in {"MAP": MAP, "URL": URL, "V": "@@V@@", "HANG": HANG, "MUC_CS": "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in CS)}.items(): cs = cs.replace(f"%%{k}%%", x)
-tat_nh = "".join(nh.values()); assert "%%" not in h+css+ls+cs+gc+dem+tat_nh, re.findall("%%.*?%%", h+css+ls+cs+gc+tat_nh)
+loi = (R/"src/404.html").read_text(encoding="utf-8")
+for k, x in {"CHAN_TRANG": CHAN_TRANG, "GHE": GHE, "DAY": DAY, "BON": bon("giay-cuoi"), "ZALO": ZALO, "BANDO": BANDO, "MAP": MAP, "V": "@@V@@"}.items(): loi = loi.replace(f"%%{k}%%", x)
+tat_nh = "".join(nh.values()) + loi; assert "%%" not in h+css+ls+cs+gc+dem+tat_nh, re.findall("%%.*?%%", h+css+ls+cs+gc+tat_nh)
 # trình duyệt giữ font, css, js rất lâu: nội dung đổi thì địa chỉ phải đổi theo
 vf = hashlib.sha1("".join(sorted(set(h+ls+cs+gc+tat_nh))).encode()).hexdigest()[:8]; css = css.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}")
 v = hashlib.sha1((css+js+dem).encode()).hexdigest()[:8]
 h, ls, cs, gc = (x.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}").replace("@@V@@", v) for x in (h, ls, cs, gc))
-for k, x in nh.items(): (S/f"{k}.html").write_text(x.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}").replace("@@V@@", v), encoding="utf-8", newline="\n")
+for k, x in {**nh, "404": loi}.items(): (S/f"{k}.html").write_text(x.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}").replace("@@V@@", v), encoding="utf-8", newline="\n")
 (S/"do.js").write_text(dem, encoding="utf-8", newline="\n"); (S/"giay-cuoi.html").write_text(gc, encoding="utf-8", newline="\n")
 (S/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n", encoding="utf-8", newline="\n")
 (S/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{URL}/{t}</loc></url>\n" for t in ("", *(f"{k}.html" for k in nh), "giay-cuoi.html", "lich-su.html", "chinh-sach.html")) + "</urlset>\n", encoding="utf-8", newline="\n")
