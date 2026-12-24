@@ -1,0 +1,56 @@
+"""src/ + ảnh trong site/img -> site/ (thư mục đưa lên host). Chạy: python build.py [https://ten-mien]
+Cần: pillow fonttools brotli. Đổi ảnh thì chạy anh.py trước."""
+import sys, re, json, html, hashlib, pathlib
+from fontTools import subset
+from fontTools.ttLib import TTFont
+from PIL import Image
+sys.stdout.reconfigure(encoding="utf-8")
+R = pathlib.Path(__file__).parent; S = R/"site"; CU = R.parent/"khoithinh2-landing"/"assets"
+URL = (sys.argv[1] if len(sys.argv) > 1 else "https://khoithinh2.n4.tinhgon.xyz").rstrip("/")
+MAP = "https://www.google.com/maps/dir/?api=1&amp;destination=Kh%C3%B4i%20Th%E1%BB%8Bnh%202%2C%20159%20Ph%E1%BA%A1m%20V%C4%83n%20%C4%90%E1%BB%93ng%2C%20Long%20Hoa%2C%20T%C3%A2y%20Ninh"
+# Mẫu còn hàng theo KiotViet ngày 23/12/2026. Hết hàng thì xóa dòng đó rồi chạy lại.
+GIAY = [
+ ("9189", "9189", "Giày tây cột dây, đen", "Giày tây cột dây, thân đen, mũi trơn đánh bóng.", ["Một đôi 9189 đen đặt cạnh nhau", "Hai chiếc 9189 đen nhìn nghiêng"]),
+ ("c5387", "C5387", "Giày tây đôn cột dây, đen", "Giày tây đôn, cột dây, mũi trơn. Bên hông có hàng lỗ nhỏ chạy theo đường may.", ["Một đôi C5387 đen", "Cận cảnh dây và đường may C5387", "Mặt đế C5387"]),
+ ("c5386", "C5386", "Giày tây đôn xỏ chân, đen", "Giày tây đôn, xỏ chân là đi, không cần cột dây. Lót trong in tên Khôi Thịnh 2.", ["Một đôi C5386 đen", "C5386 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Mặt giày và mặt đế C5386"]),
+ ("r0815", "R0815", "Giày mọi, nâu", "Giày mọi nâu, mặt giày có vân, chỉ may nổi chạy quanh mũi.", ["Một đôi R0815 nâu", "R0815 nâu nhìn từ trên chếch xuống", "Hai chiếc R0815 nâu nhìn nghiêng"]),
+ ("r0555", "R0555", "Giày mọi, đen", "Giày mọi đen, chỉ may nổi quanh mũi. Mặt đế chia ô vuông.", ["Một đôi R0555 đen", "R0555 đen nhìn từ trên", "Mặt giày và mặt đế chia ô của R0555"]),
+ ("b221", "B221", "Sapo, nâu", "Sapo nâu, hở gót, chỉ may nổi quanh mũi. Lót in tên Khôi Thịnh 2.", ["Một đôi sapo B221 nâu", "B221 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh mũi giày B221"]),
+ ("b222", "B222", "Sapo khóa ngang, đen", "Sapo đen, hở gót, khóa ngang cùng màu. Lót in tên Khôi Thịnh 2.", ["Sapo B222 đen nhìn nghiêng", "B222 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh khóa ngang B222"]),
+ ("b198", "B198", "Sapo trơn, nâu", "Sapo nâu mặt trơn, hở gót, chỉ may nổi quanh mũi. Tiệm có thêm màu đen.", ["Một đôi sapo B198 nâu", "B198 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh đường may B198"]),
+]
+CHAN = [("c5387", "Người mẫu mang C5387 với quần tây đen"), ("r0815", "Người mẫu mang R0815 nâu với quần kaki, thấy mặt đế"), ("c5386", "Người mẫu mang C5386 với quần tây đen"), ("r0555", "Người mẫu mang R0555 đen với quần kaki")]
+TIEM = [("giay-tay", "Giày tây, giày mọi", "Kệ giày mọi nam màu kem, đen, nâu"), ("sapo", "Sapo", "Kệ sapo nam đen, xám, nâu"), ("dep-nam", "Dép nam", "Kệ dép quai ngang nam"), ("sneaker", "Sneaker", "Tường đỏ trưng bày sneaker"), ("cao-got", "Cao gót, sandal", "Kệ cao gót và sandal nữ"), ("bup-be", "Búp bê, giày quai", "Kệ giày búp bê và giày quai cài nữ"), ("be-gai", "Giày bé gái", "Kệ giày bé gái có nơ và quai cài")]
+e = html.escape
+def lon(m):
+    f = max(S.glob(f"img/ke-{m}-*.webp"), key=lambda p: int(p.stem.split("-")[-1])); return f"img/{f.name}", *Image.open(f).size
+def nho(m): return Image.open(S/f"img/ke-{m}-360.webp").size
+
+data = {}
+for m, ma, ten, mota, alts in GIAY:
+    f, w, h = lon(m); data[m] = dict(ma=ma, ten=ten, mota=mota, lon=f, w=w, h=h, goc=[[f"goc-{m}-{i+1}", a] for i, a in enumerate(alts)])
+ke = "".join('<button type="button" data-chon="{0}" aria-pressed="{1}" aria-label="{2}, {3}"><img src="img/ke-{0}-360.webp" width="{4}" height="{5}" alt=""><span>{2}</span></button>'.format(m, str(m == "c5387").lower(), ma, e(ten), *nho(m)) for m, ma, ten, _, _ in GIAY)
+goc = "".join(f'<figure><img src="img/{f}-1000.webp" srcset="img/{f}-560.webp 560w, img/{f}-1000.webp 1000w" sizes="(max-width:800px) 82vw, 34vw" width="1000" height="1000" loading="lazy" alt="{e(a)}"></figure>' for f, a in data["c5387"]["goc"])
+chan = "".join(f'<a href="#xem-ky" data-chon="{m}"><img src="img/chan-{m}-900.webp" srcset="img/chan-{m}-500.webp 500w, img/chan-{m}-900.webp 900w" sizes="(max-width:800px) 50vw, 25vw" width="900" height="900" loading="lazy" alt="{e(a)}"><span>Xem kỹ {data[m]["ma"]}</span></a>' for m, a in CHAN)
+ds = "".join(f'<li><a href="#quay-{m}">{e(t)}</a></li>' for m, t, _ in TIEM)
+tiem = "".join(f'<figure id="quay-{m}"><img src="img/tiem-{m}-1400.webp" srcset="img/tiem-{m}-700.webp 700w, img/tiem-{m}-1400.webp 1400w" sizes="(max-width:800px) 100vw, 58vw" width="1400" height="1867" loading="lazy" alt="{e(a)}"><figcaption>{e(t)}</figcaption></figure>' for m, t, a in TIEM)
+
+css = (R/"src/style.css").read_text(encoding="utf-8"); js = (R/"src/app.js").read_text(encoding="utf-8")
+RG = {"vietnamese": "U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB", "latin": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212"}
+css = css.replace("%%BVP%%", "\n".join(f'@font-face{{font-family:"Be Vietnam Pro";src:url(fonts/bvp-{w}-{k}.woff2) format("woff2");font-weight:{w};font-display:swap;unicode-range:{u}}}' for w in (400, 600) for k, u in RG.items()))
+v = hashlib.sha1((css+js).encode()).hexdigest()[:8]
+h = (R/"src/index.html").read_text(encoding="utf-8")
+for k, x in {"KE": ke, "GOC": goc, "CHAN": chan, "DS": ds, "TIEM": tiem, "MAP": MAP, "URL": URL, "V": v, "KE_C5387": lon("c5387")[0], "DATA": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}.items(): h = h.replace(f"%%{k}%%", x)
+assert "%%" not in h+css.replace("%%", "", 0), re.findall("%%.*?%%", h+css)
+(S/"index.html").write_text(h, encoding="utf-8", newline="\n"); (S/"style.css").write_text(css, encoding="utf-8", newline="\n"); (S/"app.js").write_text(js, encoding="utf-8", newline="\n")
+
+# font tiêu đề: chỉ giữ ký tự trang dùng
+ttf = CU/"fonts"/"UTM-Swiss-721-Black-Condensed.ttf"; f = TTFont(ttf); cm = f.getBestCmap(); ch = set(h) | set(h.upper()) | set("0123456789")
+o = subset.Options(); o.flavor = "woff2"; o.layout_features = ["kern", "liga"]; sb = subset.Subsetter(o); sb.populate(unicodes=[ord(c) for c in ch if ord(c) in cm]); sb.subset(f); f.flavor = "woff2"; f.save(S/"fonts"/"utm-swiss.woff2")
+# logo chuẩn (vector gốc): biểu tượng + chữ, màu trắng, nằm ngang như trên bảng hiệu
+p = re.findall(r'<path fill-rule="\w+" d="([^"]+)"/>', (CU/"logo-full.svg").read_text()); assert len(p) == 45
+r1 = lambda d: re.sub(r"-?\d+\.\d+", lambda m: ("%.1f" % float(m[0])).rstrip("0").rstrip("."), d)
+mk, tx = "".join(map(r1, p[:4])), "".join(map(r1, p[4:26]))
+(S/"logo.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 96" fill="#fff"><path transform="scale(.413) translate(-173.4 -84.6)" d="{mk}"/><path transform="translate(112 13) scale(.72) translate(-80 -336)" d="{tx}"/></svg>')
+(S/"logo-tron.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="173.4 84.6 232.4 232.4"><path fill="#EF4038" d="{mk}"/></svg>')
+print("index", len(h.encode())//1024, "KB, font", (S/"fonts/utm-swiss.woff2").stat().st_size//1024, "KB, v", v, URL)
