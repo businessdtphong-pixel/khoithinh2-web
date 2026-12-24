@@ -87,9 +87,57 @@ dl div{display:grid;grid-template-columns:9rem 1fr;padding:.85rem 0;border-botto
 footer{background:var(--do);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:12px 40px;padding:32px var(--le)}footer img{width:auto;height:44px;margin-right:auto}
 .day{display:none}
 
+/* trang lịch sử */
+.dau nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+.nut-vien-trang{border-color:#fff;color:#fff}.nut-vien-trang:hover{background:#fff;color:var(--do-dam)}
+.trang-ls figure{position:relative}
+.trang-ls figcaption{position:absolute;left:0;bottom:0;background:#fff;color:var(--muc);font-size:.94rem;padding:.5em 1em .5em var(--le)}
+.ls-dau{background:var(--do);color:#fff}
+.ls-chu{display:grid;grid-template-columns:auto minmax(10rem,15rem);justify-content:space-between;align-items:end;gap:12px var(--le);padding:clamp(20px,4svh,44px) var(--le) clamp(18px,3.4svh,36px)}
+.ls-chu h1{font-size:min(6.6vw,11svh);max-width:none;line-height:1.12}.ls-chu p{font-size:1.15rem;padding-bottom:.5em}
+.ls-chu h1 span{display:block}
+.ls-dau img{width:100%;height:max(62svh,42vw);object-fit:cover;object-position:center 62%}
+.ls-goc{display:grid;grid-template-columns:2fr 3fr;align-items:stretch}
+.ls-goc > div{padding:clamp(48px,7vw,112px) var(--le);align-self:center}
+.ls-goc h2{font-size:clamp(5rem,13vw,12rem);line-height:.95;color:var(--do)}
+.ls-lon{font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.4;font-weight:600;margin-block:.6em;max-width:24ch}
+.ls-goc img{width:100%;height:100%;min-height:min(78svh,46vw);object-fit:cover;object-position:62% center}
+.ls-doi{background:var(--tuong);padding:clamp(56px,8vw,120px) var(--le)}
+.ls-doi > p{max-width:52ch;font-size:1.1rem}
+.ls-doi table{width:100%;border-collapse:collapse;margin-block:clamp(24px,3.4vw,48px);table-layout:fixed}
+.ls-doi th,.ls-doi td{text-align:left;font-weight:400;padding:.45em .5em .35em 0;vertical-align:baseline}
+.ls-doi thead th,.ls-doi tbody th{color:var(--xam);font-size:1rem}
+.ls-doi tr > :first-child{width:18%}
+.ls-doi tbody tr{border-top:2px solid var(--muc)}
+.ls-doi tbody td{font:900 clamp(1.5rem,3.7vw,3.5rem)/1.2 var(--to);color:#767A80}.ls-doi tbody td:last-child{color:var(--do)}
+.ls-doi td span{white-space:nowrap}
+.ls-hang{padding-top:clamp(56px,8vw,120px)}
+.ls-hang-chu{display:grid;grid-template-columns:3fr 2fr;gap:16px var(--le);align-items:end;padding:0 var(--le) clamp(24px,3.4vw,48px)}
+.ls-hang-chu p{font-size:1.1rem;max-width:44ch}
+.ls-ba{display:grid;grid-template-columns:repeat(3,1fr)}
+.ls-ba a{position:relative;overflow:hidden;text-decoration:none}
+.ls-ba img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s var(--em)}.ls-ba a:hover img{transform:scale(1.03)}
+.ls-ba span{position:absolute;left:0;bottom:0;background:#fff;color:var(--do);font:900 clamp(1.2rem,2.4vw,2.2rem)/1.1 var(--to);padding:.45em .7em .35em var(--le)}.ls-ba a:hover span{text-decoration:underline}
+.ls-ba a:focus-visible{outline-offset:-3px}
+.ls-cuoi{display:grid;grid-template-columns:1fr 1fr;background:var(--do);color:#fff}
+.ls-cuoi > img{width:100%;height:100%;min-height:60svh;object-fit:cover}
+.ls-cuoi > div{padding:clamp(48px,7vw,112px) var(--le);align-self:center}
+.ls-cuoi p{font-size:1.15rem;margin-block:1rem 2rem;max-width:36ch}
+.ls-cuoi :focus-visible{outline-color:#fff}
+.trang-ls footer{border-top:1px solid #ffffff59}
+
 @media (max-width:800px){
   body{padding-bottom:calc(67px + env(safe-area-inset-bottom))}
-  .dau nav,.dau .nut{display:none}
+  .dau .nut{display:none}
+  .dau nav{display:flex}.dau nav a:not(.ls){display:none}
+  .ls-chu{grid-template-columns:1fr;padding-top:18px}.ls-chu h1 span{display:inline}.ls-chu h1{font-size:min(13.4vw,6rem);line-height:1.1;max-width:none}
+  .ls-dau img{height:auto;aspect-ratio:1;object-position:62% center}
+  .ls-goc,.ls-hang-chu,.ls-cuoi{grid-template-columns:1fr}
+  .ls-goc > div{padding-bottom:32px}.ls-goc h2{font-size:38vw}.ls-goc img{min-height:0;height:auto;aspect-ratio:1}
+  .ls-doi tbody tr{display:grid;grid-template-columns:1fr 1fr;padding-block:.7rem}.ls-doi thead tr{display:grid;grid-template-columns:1fr 1fr}.ls-doi thead td{display:none}
+  .ls-doi tr > :first-child{width:auto}.ls-doi tbody th{grid-column:1/-1;padding:0;font-size:.94rem}.ls-doi tbody td{font-size:min(7vw,2.4rem);padding:.15em .3em 0 0}
+  .ls-ba img{aspect-ratio:3/5}.ls-ba span{padding-left:.6em;font-size:4.6vw}
+  .ls-cuoi > img{min-height:0;height:auto;aspect-ratio:4/3}
   .ke{min-height:0}
   .ke h1{font-size:min(18.6vw,8rem);line-height:1.08;padding-top:14px}.ke h1 span{display:block}
   .tang-tren{grid-template-columns:1fr;gap:0;min-height:0}

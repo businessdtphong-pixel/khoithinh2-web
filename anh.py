@@ -60,9 +60,11 @@ if __name__ == "__main__":
     jobs += [(f"chan-{m}", f, [500, 900], None) for m, f in CHAN.items()]
     jobs += [(f"tiem-{m}", f, [700, 1400], None) for m, f in TIEM.items()]
     jobs += [("mat-tien", "shop7", [900, 2000], (0, .04, 1, .9)), ("tui", "shop0", [700, 1300], (0, .12, 1, 1))]
+    jobs += [("ls-chinh-dien", "shop3", [900, 2000], (0, .1, .965, .95)), ("ls-goc-duong", "shop5", [700, 1400], (0, .13, .965, .97)), ("ls-bang-hieu", "shop8", [700, 1400], (0, .02, 1, .8))]
     with ProcessPoolExecutor(4) as ex:
         a = ex.map(tach, GIAY.items()); b = ex.map(goc, jobs)
         for x in a: print(*x)
         for x in b: pass
     og = Image.open(G/"shop7.jpg").convert("RGB").crop((0, 100, 2000, 1150)).resize((1200, 630), Image.LANCZOS); og.save(O/"og.jpg", quality=84)
+    og = Image.open(G/"shop3.jpg").convert("RGB"); og.crop((0, 240, 2316, 1456)).resize((1200, 630), Image.LANCZOS).save(O/"og-lich-su.jpg", quality=84)
     print(len(list(O.glob("*"))), "ảnh,", sum(p.stat().st_size for p in O.glob("*"))//1024, "KB")

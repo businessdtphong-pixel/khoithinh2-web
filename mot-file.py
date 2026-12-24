@@ -9,6 +9,20 @@ h = re.sub(r'<link rel="(canonical|preload)"[^>]*>\n', "", h); h = re.sub(r'<met
 h = re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", h)
 h = h.replace(", viewport-fit=cover", "").replace('<meta name="description"', '<meta name="claude:search" content="Bản xem trước landing page cửa hàng giày Khôi Thịnh 2 ở Tây Ninh. Kệ giày đỏ trắng, bấm một đôi để phóng to và xem các góc chụp studio, xem ảnh lên chân, đi một vòng cửa hàng bằng ảnh thật, địa chỉ và Zalo.">\n<meta name="description"', 1)
 h = re.sub(r' srcset="[^"]*" sizes="[^"]*"', "", h)
+# gộp trang lịch sử vào cùng file, đổi qua lại bằng #lich-su
+ls = (S/"lich-su.html").read_text(encoding="utf-8"); than = lambda x: re.search(r"<body[^>]*>(.*?)(?=<script|</body>)", x, re.S)[1]
+b1, b2 = than(h), re.sub(r' srcset="[^"]*" sizes="[^"]*"', "", than(ls))
+b2 = b2.replace('href="index.html#', 'href="#').replace('href="index.html"', 'href="#ke"')
+h = h.replace(b1, f'\n<div id="v-chinh">{b1}</div>\n<div id="v-ls" class="trang-ls" hidden>{b2}</div>\n').replace('href="lich-su.html"', 'href="#lich-su"')
+DOI = """
+const doiTrang = () => {
+  const id = location.hash.slice(1), l = id === 'lich-su' || id.startsWith('ls-');
+  document.getElementById('v-ls').hidden = !l; document.getElementById('v-chinh').hidden = l;
+  const t = id && id !== 'lich-su' && document.getElementById(id);
+  if (t) t.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' });
+};
+addEventListener('hashchange', doiTrang); if (location.hash) doiTrang();
+"""
 data = json.loads(re.search(r'id="du-lieu">(.*?)</script>', h, re.S)[1])
 anh = {}
 for g in data.values():
@@ -20,7 +34,7 @@ js = js.replace("src: g.lon", "src: ANH[g.lon]").replace("anh.src = D[ma].lon", 
 css = re.sub(r"url\((fonts/[^)]+)\)", lambda m: f"url({uri(m[1])})", css)
 h = re.sub(r'<link rel="stylesheet"[^>]*>', lambda m: f"<style>\n:root{{color-scheme:light}}\n{css}</style>", h)
 h = re.sub(r'(src|href)="((?:img/|logo)[^"]+)"', lambda m: f'{m[1]}="{uri(m[2])}"', h)
-h = re.sub(r'<script src="app.js[^>]*></script>', lambda m: f"<script>\nconst ANH = {json.dumps(anh)};\n{js}</script>", h)
+h = re.sub(r'<script src="app.js[^>]*></script>', lambda m: f"<script>\nconst ANH = {json.dumps(anh)};\n{js}{DOI}</script>", h)
 left = re.findall(r'(?:src|href)="(?!data:|https?:|#|tel:|\$)[^"]*"', h); assert not left, left
 o = R/"xem-truoc"/"khoi-thinh-2.html"; o.parent.mkdir(exist_ok=True); o.write_text(h, encoding="utf-8", newline="\n")
 print(round(o.stat().st_size/2**20, 1), "MB,", h.count("data:"), "data URI")
