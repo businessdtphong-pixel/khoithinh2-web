@@ -145,6 +145,7 @@ footer ul{margin:0;padding:0;list-style:none;columns:2;column-gap:clamp(32px,4vw
 .ls-cuoi p{font-size:1.15rem;margin-block:1rem 2rem;max-width:36ch}
 .ls-cuoi :focus-visible{outline-color:#fff}
 .trang-ls footer{border-top:1px solid #ffffff59}
+html:has(body.trang-cs){scroll-behavior:auto}
 .cs-dau{background:var(--do);color:#fff;padding:clamp(28px,5vw,72px) var(--le) clamp(28px,4vw,56px)}
 .cs-dau h1{font-size:clamp(2.7rem,6.6vw,6.4rem);line-height:1.12}.cs-dau p{font-size:1.15rem;max-width:46ch;margin-top:.6em}
 .cs{display:grid;grid-template-columns:minmax(13rem,18rem) minmax(0,44rem);gap:clamp(40px,8vw,140px);padding:clamp(40px,5vw,80px) var(--le) clamp(56px,7vw,112px)}
