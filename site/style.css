@@ -132,6 +132,12 @@ footer{background:var(--do);color:#fff;display:grid;grid-template-columns:auto a
 footer ul{margin:0;padding:0;list-style:none;columns:2;column-gap:clamp(32px,4vw,64px)}footer li{break-inside:avoid}footer li a{display:block;padding:.35em 0;text-decoration:none}footer li a:hover{text-decoration:underline}
 .day{display:none}
 
+/* ô xin phép cookie: đứng yên ở góc, không hiệu ứng, không đẩy nội dung; hai nút ngang nhau */
+.xp{position:fixed;right:16px;bottom:16px;z-index:21;width:min(33rem,calc(100vw - 32px));display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;background:#fff;color:var(--muc);border:2px solid var(--muc);padding:10px 10px 10px 16px}
+.xp p{font-size:.94rem;line-height:1.4;padding-right:8px}.xp a{white-space:nowrap}.xp .nut{min-height:44px;padding:.4em 1em;font-size:.94rem;background:#fff}.xp .nut:hover{background:var(--muc)}
+.mo-xp{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+footer .mo-xp{text-decoration:none;padding:.2em 0}footer .mo-xp:hover{text-decoration:underline}
+
 /* trang lịch sử */
 .dau nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 .nut-vien-trang{border-color:#fff;color:#fff}.nut-vien-trang:hover{background:#fff;color:var(--do-dam)}
@@ -181,7 +187,7 @@ html:has(body.trang-cs){scroll-behavior:auto}
 .cs-chu section + section{border-top:2px solid var(--muc);margin-top:clamp(40px,5vw,72px);padding-top:clamp(32px,4vw,56px)}
 .cs-chu h2{font-size:clamp(1.9rem,3.2vw,3rem);margin-bottom:.5em}
 .cs-chu h3{font:600 1.15rem/1.4 "Be Vietnam Pro",system-ui,sans-serif;margin:1.7em 0 .4em}
-.cs-chu p + p{margin-top:.8em}.cs-chu ul{margin:0;padding-left:1.2em}.cs-chu li + li{margin-top:.4em}.cs-chu ul + p{margin-top:.9em}
+.cs-chu p + p{margin-top:.8em}.cs-chu p + ul{margin-top:.6em}.cs-chu ul{margin:0;padding-left:1.2em}.cs-chu li + li{margin-top:.4em}.cs-chu ul + p{margin-top:.9em}
 .cs-han{width:100%;border-collapse:collapse}.cs-han caption{text-align:left;color:var(--xam);padding-bottom:.6em}
 .cs-han tr{border-top:1px solid var(--vach)}.cs-han th{text-align:left;font-weight:400;padding:.7em 1em .7em 0}.cs-han td{font:900 1.7rem/1.2 var(--to);color:var(--do);text-align:right;white-space:nowrap;padding:.4em 0}
 .cs-chu > .nho{margin-top:48px}
@@ -213,6 +219,8 @@ html:has(body.trang-cs){scroll-behavior:auto}
   .ky-chu{grid-template-columns:1fr;gap:14px}
   .goc{grid-auto-columns:82vw;overflow-x:auto;scroll-snap-type:x mandatory}.goc figure{scroll-snap-align:start}
   .chan-hang{grid-template-columns:1fr 1fr}
+  .xp{left:0;right:0;bottom:calc(67px + env(safe-area-inset-bottom));width:auto;border-width:2px 0 0;padding:8px 12px 8px var(--le);gap:6px}.xp p{font-size:.86rem;line-height:1.35;padding-right:2px}.xp .nut{padding-inline:.75em;font-size:.9rem}
+  body.co-xp{padding-bottom:calc(141px + env(safe-area-inset-bottom))}
   .noi .sao{grid-column:1/-1;order:3;margin-top:-8px;font-size:.95rem}
   .gt{grid-template-columns:1fr}.gt li a{grid-template-columns:1fr;padding:.8em 0 .75em}
   .trang-gc .cuoi-chu h1{font-size:min(14.6vw,7rem)}.cuoi-chu .xem{display:inline-block;margin-left:0;padding-right:1em}

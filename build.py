@@ -41,10 +41,11 @@ ANH_BO = "c6422 d6427,c6430 c6428,c6437 r6442,c6450 d6454,c6462 c6464,c6472 c647
 KIEU = [("Cột dây", "Chỉn chu cho những ngày quan trọng", "9189"), ("Giày đôn", "Cao hơn một chút, tự tin hơn nhiều", "c5386"), ("Giày mọi", "Xỏ vào là đi, hợp với quần kaki", "r0815"), ("Sapo", "Ra ngoài thật nhanh mà vẫn gọn gàng", "b221")]
 DIEM, SO_DG = "4,9", "450"  # Google Maps ngày 24/12/2026: 4,9 sao, 459 đánh giá. Điểm đổi thì sửa ở đây.
 SAO = f'<p class="sao"><a href="{BANDO}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.2L12 18l-6.300 3.500 1.300-7.200-5.200-5 7.100-.9z"/></svg>{DIEM} sao, hơn {SO_DG} đánh giá trên Google</a></p>'
+GA = "G-D9H596G532"  # Google Analytics của tiệm, chỉ tải sau khi khách đồng ý (src/do.js)
 # Trang chính sách: thứ tự này dùng cho mục lục và chân trang của cả ba trang
 CS = [("bao-mat", "Chính sách bảo mật"), ("than-thiet", "Chương trình khách hàng thân thiết"), ("bao-hanh", "Chính sách bảo hành"), ("doi-hang", "Chính sách đổi sản phẩm"), ("hau-mai", "Chế độ hậu mãi"), ("van-chuyen", "Chính sách vận chuyển và giao nhận"), ("thanh-toan", "Chính sách thanh toán")]
 HANG = "giày, dép, dây nịt, túi xách, bóp ví, balo, vali, nón, đồ chơi, đồng hồ và kẹp tóc (trừ kẹp thun)"
-CHAN_TRANG = '<footer><div class="ct-tiem"><img src="logo.svg" width="240" height="56" alt="Khôi Thịnh 2" loading="lazy"><p>159 Phạm Văn Đồng, Long Hoa, Tây Ninh</p><p><a href="giay-cuoi.html">Giày cưới 2026</a></p><p><a href="lich-su.html">Về chúng tôi</a></p><p>© 2026 Khôi Thịnh 2</p></div><nav aria-label="Chính sách"><ul>' + "".join(f'<li><a href="chinh-sach.html#{i}">{t}</a></li>' for i, t in CS) + "</ul></nav></footer>"
+CHAN_TRANG = '<footer><div class="ct-tiem"><img src="logo.svg" width="240" height="56" alt="Khôi Thịnh 2" loading="lazy"><p>159 Phạm Văn Đồng, Long Hoa, Tây Ninh</p><p><a href="giay-cuoi.html">Giày cưới 2026</a></p><p><a href="lich-su.html">Về chúng tôi</a></p><p><button type="button" class="mo-xp">Cài đặt cookie</button></p><p>© 2026 Khôi Thịnh 2</p></div><nav aria-label="Chính sách"><ul>' + "".join(f'<li><a href="chinh-sach.html#{i}">{t}</a></li>' for i, t in CS) + "</ul></nav></footer>"
 e = html.escape
 def lon(m):
     f = max(S.glob(f"img/ke-{m}-*.webp"), key=lambda p: int(p.stem.split("-")[-1])); return f"img/{f.name}", *Image.open(f).size
@@ -69,7 +70,7 @@ chan = "".join(f'<a href="#xem-ky" data-chon="{m}"><img src="img/chan-{m}-900.we
 ds = "".join(f'<li><a href="#quay-{m}">{e(t)}</a></li>' for m, t, _ in TIEM)
 tiem = "".join(f'<figure id="quay-{m}"><img src="img/tiem-{m}-1400.webp" srcset="img/tiem-{m}-700.webp 700w, img/tiem-{m}-1400.webp 1400w" sizes="(max-width:800px) 100vw, 58vw" width="1400" height="1867" loading="lazy" alt="{e(a)}"><figcaption>{e(t)}</figcaption></figure>' for m, t, a in TIEM)
 
-css = (R/"src/style.css").read_text(encoding="utf-8"); js = (R/"src/app.js").read_text(encoding="utf-8")
+css = (R/"src/style.css").read_text(encoding="utf-8"); js = (R/"src/app.js").read_text(encoding="utf-8"); dem = (R/"src/do.js").read_text(encoding="utf-8").replace("%%GA%%", GA)
 RG = {"vietnamese": "U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB", "latin": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212"}
 css = css.replace("%%BVP%%", "\n".join(f'@font-face{{font-family:"Be Vietnam Pro";src:url(fonts/bvp-{w}-{k}.woff2) format("woff2");font-weight:{w};font-display:swap;unicode-range:{u}}}' for w in (400, 600) for k, u in RG.items()))
 h = (R/"src/index.html").read_text(encoding="utf-8"); ls = (R/"src/lich-su.html").read_text(encoding="utf-8"); cs = (R/"src/chinh-sach.html").read_text(encoding="utf-8"); gc = (R/"src/giay-cuoi.html").read_text(encoding="utf-8")
@@ -79,12 +80,12 @@ for k, x in {"MAP": MAP, "URL": URL, "V": "@@V@@", "H_CD": cao("ls-chinh-dien-20
 for k, x in {"BO": bo, "MAP": MAP, "URL": URL, "V": "@@V@@"}.items(): gc = gc.replace(f"%%{k}%%", x)
 for k, x in {"KE": ke, "KIEU": kieu, "CUOI": cuoi, "MOTA": e(data["c5387"]["mota"]), "GOC": goc, "CHAN": chan, "DS": ds, "TIEM": tiem, "MAP": MAP, "URL": URL, "V": "@@V@@", "KE_C5387": lon("c5387")[0], "DATA": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}.items(): h = h.replace(f"%%{k}%%", x)
 for k, x in {"MAP": MAP, "URL": URL, "V": "@@V@@", "HANG": HANG, "MUC_CS": "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in CS)}.items(): cs = cs.replace(f"%%{k}%%", x)
-assert "%%" not in h+css+ls+cs+gc, re.findall("%%.*?%%", h+css+ls+cs+gc)
+assert "%%" not in h+css+ls+cs+gc+dem, re.findall("%%.*?%%", h+css+ls+cs+gc)
 # trình duyệt giữ font, css, js rất lâu: nội dung đổi thì địa chỉ phải đổi theo
 vf = hashlib.sha1("".join(sorted(set(h+ls+cs+gc))).encode()).hexdigest()[:8]; css = css.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}")
-v = hashlib.sha1((css+js).encode()).hexdigest()[:8]
+v = hashlib.sha1((css+js+dem).encode()).hexdigest()[:8]
 h, ls, cs, gc = (x.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}").replace("@@V@@", v) for x in (h, ls, cs, gc))
-(S/"giay-cuoi.html").write_text(gc, encoding="utf-8", newline="\n")
+(S/"do.js").write_text(dem, encoding="utf-8", newline="\n"); (S/"giay-cuoi.html").write_text(gc, encoding="utf-8", newline="\n")
 (S/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n", encoding="utf-8", newline="\n")
 (S/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{URL}/{t}</loc></url>\n" for t in ("", "giay-cuoi.html", "lich-su.html", "chinh-sach.html")) + "</urlset>\n", encoding="utf-8", newline="\n")
 (S/"chinh-sach.html").write_text(cs, encoding="utf-8", newline="\n")

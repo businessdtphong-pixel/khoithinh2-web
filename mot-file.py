@@ -36,6 +36,7 @@ css = re.sub(r"url\((fonts/[^)]+)\)", lambda m: f"url({uri(m[1])})", css)
 h = re.sub(r'<link rel="stylesheet"[^>]*>', lambda m: f"<style>\n:root{{color-scheme:light}}\n{css}</style>", h)
 h = re.sub(r'(src|href)="((?:img/|logo)[^"]+)"', lambda m: f'{m[1]}="{uri(m[2])}"', h)
 h = re.sub(r'<script src="app.js[^>]*></script>', lambda m: f"<script>\nconst ANH = {json.dumps(anh)};\n{js}{DOI}</script>", h)
+h = re.sub(r'<script src="do.js[^>]*></script>', lambda m: "<script>\n" + (S/"do.js").read_text(encoding="utf-8").replace('href="chinh-sach.html#', 'href="#') + "</script>", h)
 left = re.findall(r'(?:src|href)="(?!data:|https?:|#|tel:|\$)[^"]*"', h); assert not left, left
 o = R/"xem-truoc"/"khoi-thinh-2.html"; o.parent.mkdir(exist_ok=True); o.write_text(h, encoding="utf-8", newline="\n")
 print(round(o.stat().st_size/2**20, 1), "MB,", h.count("data:"), "data URI")
