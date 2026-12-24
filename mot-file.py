@@ -12,13 +12,14 @@ h = re.sub(r' srcset="[^"]*" sizes="[^"]*"', "", h)
 # gộp trang lịch sử, chính sách vào cùng file, đổi qua lại bằng #lich-su, #chinh-sach
 ls = (S/"lich-su.html").read_text(encoding="utf-8"); than = lambda x: re.search(r"<body[^>]*>(.*?)(?=<script|</body>)", x, re.S)[1]
 cs = (S/"chinh-sach.html").read_text(encoding="utf-8")
-b1, b2, b3 = than(h), re.sub(r' srcset="[^"]*" sizes="[^"]*"', "", than(ls)), than(cs)
-b2, b3 = (b.replace('href="index.html#', 'href="#').replace('href="index.html"', 'href="#ke"') for b in (b2, b3))
-h = h.replace(b1, f'\n<div id="v-chinh">{b1}</div>\n<div id="v-ls" class="trang-ls" hidden>{b2}</div>\n<div id="v-cs" class="trang-cs" hidden>{b3}</div>\n').replace('href="lich-su.html"', 'href="#lich-su"').replace('href="chinh-sach.html#', 'href="#')
+gc = re.sub(r' srcset="[^"]*" sizes="[^"]*"', "", (S/"giay-cuoi.html").read_text(encoding="utf-8"))
+b1, b2, b3, b4 = than(h), re.sub(r' srcset="[^"]*" sizes="[^"]*"', "", than(ls)), than(cs), than(gc)
+b2, b3, b4 = (b.replace('href="index.html#', 'href="#').replace('href="index.html"', 'href="#ke"') for b in (b2, b3, b4))
+h = h.replace(b1, f'\n<div id="v-chinh">{b1}</div>\n<div id="v-ls" class="trang-ls" hidden>{b2}</div>\n<div id="v-cs" class="trang-cs" hidden>{b3}</div>\n<div id="v-gc" class="trang-gc" hidden>{b4}</div>\n').replace('href="giay-cuoi.html"', 'href="#trang-cuoi"').replace('href="lich-su.html"', 'href="#lich-su"').replace('href="chinh-sach.html#', 'href="#')
 DOI = """
 const doiTrang = () => {
-  const id = location.hash.slice(1), t = id && document.getElementById(id), v = id === 'lich-su' ? 'v-ls' : t?.closest('#v-ls,#v-cs')?.id || 'v-chinh';
-  for (const x of ['v-chinh', 'v-ls', 'v-cs']) document.getElementById(x).hidden = x !== v;
+  const id = location.hash.slice(1), t = id && document.getElementById(id), v = id === 'lich-su' ? 'v-ls' : id === 'trang-cuoi' ? 'v-gc' : t?.closest('#v-ls,#v-cs,#v-gc')?.id || 'v-chinh';
+  for (const x of ['v-chinh', 'v-ls', 'v-cs', 'v-gc']) document.getElementById(x).hidden = x !== v;
   if (t) t.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' });
 };
 addEventListener('hashchange', doiTrang); if (location.hash) doiTrang();

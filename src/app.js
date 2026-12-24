@@ -32,7 +32,7 @@ async function chon(ma) {
 }
 
 nut.forEach(b => b.addEventListener('click', () => chon(b.dataset.chon)));
-document.querySelectorAll('.chan-hang a').forEach(a => a.addEventListener('click', () => { luot++; if (a.dataset.chon !== dang) ghi(a.dataset.chon); }));
+document.querySelectorAll('a[data-chon]').forEach(a => a.addEventListener('click', () => { luot++; if (a.dataset.chon !== dang) ghi(a.dataset.chon); }));
 
 // tên quầy sáng lên theo ảnh đang xem
 const ten = new Map([...document.querySelectorAll('.tiem-ds li a')].map(a => [a.hash.slice(1), a]));
