@@ -23,6 +23,15 @@ GIAY = {
 CHAN = {"c5386": "studio53", "c5387": "studio63", "r0555": "studio90", "r0815": "studio99"}
 TIEM = {"giay-tay": "shop12", "sapo": "shop30", "dep-nam": "shop26", "sneaker": "shop68", "cao-got": "shop53", "bup-be": "shop66", "be-gai": "shop43"}
 
+# Trang giày tây, giày nữ, giày bata, túi xách: ảnh từ thư mục Drive "Photoroom" (pr + số ảnh), kèm khung cắt trái, trên, phải, dưới.
+# Không dùng ảnh thấy rõ logo giống thương hiệu lớn.
+NHOM = {
+ "tay-len-chan": ("studio63", None), "nu-quai-hau": ("pr9697", None), "nu-cao-got": ("pr7517", None), "nu-quai-cai": ("pr7519", None),
+ "nu-sandal-cao": ("pr9074", None), "nu-de-xuong": ("pr9273", (.0, .1, 1, .95)), "nu-dep": ("pr9055", None), "nu-sandal-thap": ("pr8451", None),
+ "bata-tuong": ("pr9287", (.18, .0, 1, .82)), "bata-nu": ("pr9286", (0, .03, .82, .74)), "bata-be": ("pr7555", (.06, .46, 1, 1)),
+ "tui-quai-kim": ("pr9713", None), "tui-nau": ("pr9700", (.2, 0, 1, .44)), "tui-trang": ("pr9952", (.3, 0, 1, .42)), "tui-deo": ("pr9690", (.4, .12, 1, .54)), "tui-be": ("pr8829", (.6, .385, 1, .625)),
+}
+
 def save(im, name, widths, q=80):
     for w in widths:
         w = min(w, im.width); a = im.resize((w, round(im.height*w/im.width)), Image.LANCZOS)
@@ -86,6 +95,7 @@ if __name__ == "__main__":
     jobs += [(p.stem, p.stem, [480, 960], None) for p in sorted(G.glob("cuoi-*.jpg"))]
     jobs += [("mat-tien", "shop7", [900, 2000], (0, .04, 1, .9)), ("tui", "shop0", [700, 1300], (0, .12, 1, 1))]
     jobs += [("ls-chinh-dien", "shop3", [900, 2000], (0, .1, .965, .95)), ("ls-goc-duong", "shop5", [700, 1400], (0, .13, .965, .97)), ("ls-bang-hieu", "shop8", [700, 1400], (0, .02, 1, .8))]
+    jobs += [(f"nh-{m}", f, [700, 1400], box) for m, (f, box) in NHOM.items()]
     if chi: jobs = [j for j in jobs if j[0].split("-")[0] in chi]
     with ProcessPoolExecutor(6) as ex:
         a = ex.map(tach, GIAY.items() if not chi or "ke" in chi else []); b = ex.map(goc, jobs)
@@ -94,4 +104,6 @@ if __name__ == "__main__":
     if chi: sys.exit()
     og = Image.open(G/"shop7.jpg").convert("RGB").crop((0, 100, 2000, 1150)).resize((1200, 630), Image.LANCZOS); og.save(O/"og.jpg", quality=84)
     og = Image.open(G/"shop3.jpg").convert("RGB"); og.crop((0, 240, 2316, 1456)).resize((1200, 630), Image.LANCZOS).save(O/"og-lich-su.jpg", quality=84)
+    for t, f, y in (("giay-tay", "studio63", .3), ("giay-nu", "pr9697", .22), ("giay-bata", "pr9287", .25), ("tui-xach", "pr9713", .0)):
+        og = Image.open(G/f"{f}.jpg").convert("RGB"); W, H = og.size; h = round(W*630/1200); a = round(y*H); og.crop((0, a, W, a+h)).resize((1200, 630), Image.LANCZOS).save(O/f"og-{t}.jpg", quality=84)
     print(len(list(O.glob("*"))), "ảnh,", sum(p.stat().st_size for p in O.glob("*"))//1024, "KB")

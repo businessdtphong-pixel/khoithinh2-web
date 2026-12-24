@@ -4,6 +4,7 @@ import sys, re, json, html, hashlib, pathlib
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from PIL import Image
+from nhom import TRANG, BON
 sys.stdout.reconfigure(encoding="utf-8")
 R = pathlib.Path(__file__).parent; S = R/"site"; CU = R.parent/"khoithinh2-landing"/"assets"
 URL = (sys.argv[1] if len(sys.argv) > 1 else "https://khoithinh2.vn").rstrip("/")
@@ -44,8 +45,9 @@ SAO = f'<p class="sao"><a href="{BANDO}" target="_blank" rel="noopener"><svg vie
 GA = "G-D9H596G532"  # Google Analytics của tiệm, chỉ tải sau khi khách đồng ý (src/do.js)
 # Trang chính sách: thứ tự này dùng cho mục lục và chân trang của cả ba trang
 CS = [("bao-mat", "Chính sách bảo mật"), ("than-thiet", "Chương trình khách hàng thân thiết"), ("bao-hanh", "Chính sách bảo hành"), ("doi-hang", "Chính sách đổi sản phẩm"), ("hau-mai", "Chế độ hậu mãi"), ("van-chuyen", "Chính sách vận chuyển và giao nhận"), ("thanh-toan", "Chính sách thanh toán")]
+DC = "159 Phạm Văn Đồng, phường Long Hoa (thị xã Hòa Thành cũ), Tây Ninh"
 HANG = "giày, dép, dây nịt, túi xách, bóp ví, balo, vali, nón, đồ chơi, đồng hồ và kẹp tóc (trừ kẹp thun)"
-CHAN_TRANG = '<footer><div class="ct-tiem"><img src="logo.svg" width="240" height="56" alt="Khôi Thịnh 2" loading="lazy"><p>159 Phạm Văn Đồng, Long Hoa, Tây Ninh</p><p><a href="giay-cuoi.html">Giày cưới 2026</a></p><p><a href="lich-su.html">Về chúng tôi</a></p><p><button type="button" class="mo-xp">Cài đặt cookie</button></p><p>© 2026 Khôi Thịnh 2</p></div><nav aria-label="Chính sách"><ul>' + "".join(f'<li><a href="chinh-sach.html#{i}">{t}</a></li>' for i, t in CS) + "</ul></nav></footer>"
+CHAN_TRANG = '<footer><div class="ct-tiem"><img src="logo.svg" width="240" height="56" alt="Khôi Thịnh 2" loading="lazy"><p>' + DC + '</p><p><a href="lich-su.html">Về chúng tôi</a></p><p><button type="button" class="mo-xp">Cài đặt cookie</button></p><p>© 2026 Khôi Thịnh 2</p></div><nav class="ct-hang" aria-label="Món hàng"><ul>' + "".join(f'<li><a href="{f}.html">{t}</a></li>' for f, t, _, _ in BON) + '</ul></nav><nav aria-label="Chính sách"><ul>' + "".join(f'<li><a href="chinh-sach.html#{i}">{t}</a></li>' for i, t in CS) + "</ul></nav></footer>"
 e = html.escape
 def lon(m):
     f = max(S.glob(f"img/ke-{m}-*.webp"), key=lambda p: int(p.stem.split("-")[-1])); return f"img/{f.name}", *Image.open(f).size
@@ -70,30 +72,46 @@ chan = "".join(f'<a href="#xem-ky" data-chon="{m}"><img src="img/chan-{m}-900.we
 ds = "".join(f'<li><a href="#quay-{m}">{e(t)}</a></li>' for m, t, _ in TIEM)
 tiem = "".join(f'<figure id="quay-{m}"><img src="img/tiem-{m}-1400.webp" srcset="img/tiem-{m}-700.webp 700w, img/tiem-{m}-1400.webp 1400w" sizes="(max-width:800px) 100vw, 58vw" width="1400" height="1867" loading="lazy" alt="{e(a)}"><figcaption>{e(t)}</figcaption></figure>' for m, t, a in TIEM)
 
+# bốn trang nhóm hàng (nhom.py) và dãy ảnh dẫn qua lại
+def anh(n, alt, sizes, dau=False):
+    fs = sorted(S.glob(f"img/{n}-*.webp"), key=lambda p: int(p.stem.split("-")[-1])); assert len(fs) == 2, n; w, h_ = Image.open(fs[1]).size
+    return f'<img src="img/{fs[1].name}" srcset="img/{fs[0].name} {Image.open(fs[0]).width}w, img/{fs[1].name} {w}w" sizes="{sizes}" width="{w}" height="{h_}" {"fetchpriority=" + chr(34) + "high" + chr(34) if dau else "loading=" + chr(34) + "lazy" + chr(34)} alt="{e(alt)}">'
+def bon(tru): return "".join(f'<a href="{f}.html">{anh(a, m, "(max-width:800px) 50vw, 25vw")}<span>{t}</span></a>' for f, t, a, m in BON if f != tru)
+def o_kieu(t, c, a, m, sz): return f'<li><figure>{anh(a, m, sz)}<figcaption><h3>{e(t)}</h3></figcaption></figure><p>{e(c)}</p></li>'
+mau_nh = (R/"src/nhom.html").read_text(encoding="utf-8"); nh = {}
+assert "Tám mẫu" != TRANG[0]["h2"][:7] or len(GIAY) == 8, "sửa số mẫu giày tây trong nhom.py"
+for g in TRANG:
+    if g["kieu"] is None: k = "".join(o_kieu(ma, f"{ten}.", f"goc-{m}-1", f"{ten}, mã {ma}, tại Khôi Thịnh 2", "(max-width:800px) 50vw, 25vw") for m, ma, ten, _, _ in GIAY)
+    else: k = "".join(o_kieu(*x, "(max-width:800px) 100vw, 45vw" if len(g["kieu"]) < 6 else "(max-width:800px) 50vw, 31vw") for x in g["kieu"])
+    x = mau_nh
+    for a, b in {"TITLE": e(g["title"]), "DESC": e(g["desc"]), "MAU": g["mau"], "TEP": g["tep"], "TEN": g["ten"], "H1": g["h1"], "LEAD": e(g["lead"]), "NUT": g["nut"], "ANH_DAU": anh(g["anh"], g["alt"], "(max-width:800px) 100vw, 46vw", True), "TAG": e(g["tag"]), "H2": g["h2"], "P2": e(g["p2"]), "KIEU": k, "H2_MEO": g["h2_meo"], "MEO": "".join(f"<div><dt>{e(q)}</dt><dd>{e(d)}</dd></div>" for q, d in g["meo"]), "DT_DOI": g["dt"], "ANH_TOI": anh(g["toi"][0], g["toi"][1], "(max-width:800px) 100vw, 50vw"), "BON": bon(g["tep"]), "MAP": MAP, "URL": URL, "V": "@@V@@"}.items(): x = x.replace(f"%%{a}%%", b)
+    nh[g["tep"]] = x
+
 css = (R/"src/style.css").read_text(encoding="utf-8"); js = (R/"src/app.js").read_text(encoding="utf-8"); dem = (R/"src/do.js").read_text(encoding="utf-8").replace("%%GA%%", GA)
 RG = {"vietnamese": "U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB", "latin": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212"}
 css = css.replace("%%BVP%%", "\n".join(f'@font-face{{font-family:"Be Vietnam Pro";src:url(fonts/bvp-{w}-{k}.woff2) format("woff2");font-weight:{w};font-display:swap;unicode-range:{u}}}' for w in (400, 600) for k, u in RG.items()))
 h = (R/"src/index.html").read_text(encoding="utf-8"); ls = (R/"src/lich-su.html").read_text(encoding="utf-8"); cs = (R/"src/chinh-sach.html").read_text(encoding="utf-8"); gc = (R/"src/giay-cuoi.html").read_text(encoding="utf-8")
 assert re.findall(r'<section id="([^"]+)">\n  <h2>([^<]+)', cs) == CS, "mục lục lệch với trang chính sách"
-h, ls, cs, gc = (x.replace("%%CHAN_TRANG%%", CHAN_TRANG).replace("%%ZALO%%", ZALO).replace("%%BANDO%%", BANDO).replace("%%SAO%%", SAO).replace("%%DIEM%%", DIEM).replace("%%SO_DG%%", SO_DG).replace("%%SO_CUOI%%", str(len(CUOI))) for x in (h, ls, cs, gc)); cao = lambda n: str(Image.open(S/"img"/n).height)
+h, ls, cs, gc = (x.replace("%%CHAN_TRANG%%", CHAN_TRANG).replace("%%ZALO%%", ZALO).replace("%%BANDO%%", BANDO).replace("%%SAO%%", SAO).replace("%%DIEM%%", DIEM).replace("%%SO_DG%%", SO_DG).replace("%%SO_CUOI%%", str(len(CUOI))).replace("%%DC%%", DC).replace("%%BON%%", bon("giay-cuoi")) for x in (h, ls, cs, gc)); nh = {k: x.replace("%%CHAN_TRANG%%", CHAN_TRANG).replace("%%ZALO%%", ZALO).replace("%%BANDO%%", BANDO).replace("%%SAO%%", SAO).replace("%%DC%%", DC) for k, x in nh.items()}; cao = lambda n: str(Image.open(S/"img"/n).height)
 for k, x in {"MAP": MAP, "URL": URL, "V": "@@V@@", "H_CD": cao("ls-chinh-dien-2000.webp"), "H_GD": cao("ls-goc-duong-1400.webp"), "H_BH": cao("ls-bang-hieu-1400.webp")}.items(): ls = ls.replace(f"%%{k}%%", x)
 for k, x in {"BO": bo, "MAP": MAP, "URL": URL, "V": "@@V@@"}.items(): gc = gc.replace(f"%%{k}%%", x)
-for k, x in {"KE": ke, "KIEU": kieu, "CUOI": cuoi, "MOTA": e(data["c5387"]["mota"]), "GOC": goc, "CHAN": chan, "DS": ds, "TIEM": tiem, "MAP": MAP, "URL": URL, "V": "@@V@@", "KE_C5387": lon("c5387")[0], "DATA": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}.items(): h = h.replace(f"%%{k}%%", x)
+for k, x in {"BANDO_LD": BANDO.replace("&amp;", "&"), "KE": ke, "KIEU": kieu, "CUOI": cuoi, "MOTA": e(data["c5387"]["mota"]), "GOC": goc, "CHAN": chan, "DS": ds, "TIEM": tiem, "MAP": MAP, "URL": URL, "V": "@@V@@", "KE_C5387": lon("c5387")[0], "DATA": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}.items(): h = h.replace(f"%%{k}%%", x)
 for k, x in {"MAP": MAP, "URL": URL, "V": "@@V@@", "HANG": HANG, "MUC_CS": "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in CS)}.items(): cs = cs.replace(f"%%{k}%%", x)
-assert "%%" not in h+css+ls+cs+gc+dem, re.findall("%%.*?%%", h+css+ls+cs+gc)
+tat_nh = "".join(nh.values()); assert "%%" not in h+css+ls+cs+gc+dem+tat_nh, re.findall("%%.*?%%", h+css+ls+cs+gc+tat_nh)
 # trình duyệt giữ font, css, js rất lâu: nội dung đổi thì địa chỉ phải đổi theo
-vf = hashlib.sha1("".join(sorted(set(h+ls+cs+gc))).encode()).hexdigest()[:8]; css = css.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}")
+vf = hashlib.sha1("".join(sorted(set(h+ls+cs+gc+tat_nh))).encode()).hexdigest()[:8]; css = css.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}")
 v = hashlib.sha1((css+js+dem).encode()).hexdigest()[:8]
 h, ls, cs, gc = (x.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}").replace("@@V@@", v) for x in (h, ls, cs, gc))
+for k, x in nh.items(): (S/f"{k}.html").write_text(x.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}").replace("@@V@@", v), encoding="utf-8", newline="\n")
 (S/"do.js").write_text(dem, encoding="utf-8", newline="\n"); (S/"giay-cuoi.html").write_text(gc, encoding="utf-8", newline="\n")
 (S/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n", encoding="utf-8", newline="\n")
-(S/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{URL}/{t}</loc></url>\n" for t in ("", "giay-cuoi.html", "lich-su.html", "chinh-sach.html")) + "</urlset>\n", encoding="utf-8", newline="\n")
+(S/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{URL}/{t}</loc></url>\n" for t in ("", *(f"{k}.html" for k in nh), "giay-cuoi.html", "lich-su.html", "chinh-sach.html")) + "</urlset>\n", encoding="utf-8", newline="\n")
 (S/"chinh-sach.html").write_text(cs, encoding="utf-8", newline="\n")
 (S/"lich-su.html").write_text(ls, encoding="utf-8", newline="\n")
 (S/"index.html").write_text(h, encoding="utf-8", newline="\n"); (S/"style.css").write_text(css, encoding="utf-8", newline="\n"); (S/"app.js").write_text(js, encoding="utf-8", newline="\n")
 
 # font tiêu đề: chỉ giữ ký tự trang dùng
-ttf = CU/"fonts"/"UTM-Swiss-721-Black-Condensed.ttf"; f = TTFont(ttf); cm = f.getBestCmap(); ch = set(h+ls+cs+gc) | set((h+ls+cs+gc).upper()) | set("0123456789")
+ttf = CU/"fonts"/"UTM-Swiss-721-Black-Condensed.ttf"; f = TTFont(ttf); cm = f.getBestCmap(); ch = set(h+ls+cs+gc+tat_nh) | set((h+ls+cs+gc+tat_nh).upper()) | set("0123456789")
 o = subset.Options(); o.flavor = "woff2"; o.layout_features = ["kern", "liga"]; sb = subset.Subsetter(o); sb.populate(unicodes=[ord(c) for c in ch if ord(c) in cm]); sb.subset(f); f.flavor = "woff2"; f.save(S/"fonts"/"utm-swiss.woff2")
 # logo chuẩn (vector gốc): biểu tượng + chữ, màu trắng, nằm ngang như trên bảng hiệu
 p = re.findall(r'<path fill-rule="\w+" d="([^"]+)"/>', (CU/"logo-full.svg").read_text()); assert len(p) == 45

@@ -97,6 +97,33 @@ a{color:inherit;text-underline-offset:.2em}
 .gc-luoi .gc-het{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1.1rem}
 .gc-het h2{font:900 clamp(2.2rem,4.2vw,4rem)/1.16 var(--to);text-transform:uppercase}.gc-het p{font-size:1.15rem;max-width:34ch}
 
+/* trang nhóm hàng: giày tây, giày nữ, giày bata, túi xách */
+.nh-dau{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);background:var(--do);color:#fff;min-height:min(calc(100svh - 64px),860px)}
+.nh-giay-nu .nh-dau,.nh-tui-xach .nh-dau{background:#7E0E12}
+.nh-dau > div{padding:clamp(28px,5vw,72px) var(--le);align-self:end}
+.nh-dau h1{font-size:min(8.2vw,17svh);line-height:1.16}.nh-dau h1 span{display:block;white-space:nowrap}
+.nh-dau div > p{text-wrap:pretty;font-size:1.2rem;max-width:38ch;margin:.7rem 0 1.4rem}.nh-dau div > p.sao{font-size:1rem;margin:.6rem 0 0}
+.nh-dau figure{position:relative;min-height:0;background:#fff}.nh-dau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nh-giay-tay .nh-dau img{object-position:50% 100%}
+.nh-dau :focus-visible{outline-color:#fff}
+.trang-nh figcaption{position:absolute;left:0;bottom:0;background:#fff;color:var(--do);font:900 clamp(1.3rem,2vw,1.9rem)/1.15 var(--to);padding:.42em .7em .3em}
+@media (min-width:801px){.trang-nh .nh-dau figcaption{bottom:auto;top:0}}
+.nh-kieu{padding:clamp(52px,7vw,104px) var(--le) 0}
+.nh-kieu-chu{display:grid;grid-template-columns:3fr 2fr;gap:14px var(--le);align-items:end;margin-bottom:clamp(24px,3.4vw,48px)}
+.nh-kieu-chu h2{font-size:clamp(2.4rem,5vw,4.8rem)}.nh-kieu-chu p{font-size:1.1rem;max-width:44ch}
+.nh-kieu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3.6vw,56px) clamp(14px,2vw,32px)}
+.nh-giay-tay .nh-kieu ul{grid-template-columns:repeat(4,1fr)}.nh-giay-bata .nh-kieu ul,.nh-tui-xach .nh-kieu ul{grid-template-columns:1fr 1fr}
+.nh-kieu figure{position:relative}.nh-kieu img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--tuong)}
+.nh-giay-tay .nh-kieu img{aspect-ratio:1}.nh-giay-bata .nh-kieu img{aspect-ratio:1/.96}.nh-tui-xach .nh-kieu img{aspect-ratio:4/3}
+.nh-kieu h3{margin:0;font:inherit}.nh-kieu li > p{padding-top:.75em;max-width:46ch}
+.nh-meo{padding-bottom:clamp(44px,6vw,88px)}.nh-meo dl{margin:0}.nh-meo dl div{grid-template-columns:minmax(10rem,2fr) 5fr;gap:4px 20px;padding:1rem 0}.nh-meo dt{color:var(--muc);font-weight:600}.nh-meo dd{font-weight:400}
+.nh-khac{padding-top:clamp(52px,7vw,104px)}.nh-khac h2{font-size:clamp(2.4rem,5vw,4.8rem);padding:0 var(--le) clamp(18px,2.4vw,36px)}
+.trang-nh .nh-khac{padding-top:clamp(40px,5vw,72px)}
+.nh-bon{display:grid;grid-template-columns:repeat(4,1fr)}
+.nh-bon a{position:relative;overflow:hidden;text-decoration:none}.nh-bon a:focus-visible{outline-offset:-3px}
+.nh-bon img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s var(--em)}.nh-bon a:hover img{transform:scale(1.03)}
+.nh-bon span{position:absolute;left:0;bottom:0;background:#fff;color:var(--do);font:900 clamp(1.2rem,2.2vw,2.1rem)/1.1 var(--to);padding:.45em .7em .35em}.nh-bon a:hover span{text-decoration:underline}
+
 /* lên chân: ống quần thả xuống từ mép trên */
 .chan{background:var(--tuong);padding-bottom:clamp(48px,6vw,96px)}
 .chan-hang{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -120,13 +147,14 @@ a{color:inherit;text-underline-offset:.2em}
 .toi-luoi{display:grid;grid-template-columns:1fr 1fr}
 .toi-luoi > img{width:100%;height:100%;max-height:820px;object-fit:cover;object-position:center 75%}
 .toi-chu{padding:clamp(48px,7vw,112px) var(--le);align-self:center}
-.toi-chu > p{font-size:1.25rem;margin-top:.5rem}
+.toi-chu > p{text-wrap:balance;font-size:1.25rem;margin-top:.5rem}
 dl{margin:2.2rem 0;border-top:2px solid var(--muc)}
 dl div{display:grid;grid-template-columns:9rem 1fr;padding:.85rem 0;border-bottom:1px solid var(--vach)}dt{color:var(--xam)}dd{font-weight:600}
 .nut-hang{display:flex;flex-wrap:wrap;gap:12px}
-footer{background:var(--do);color:#fff;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:32px var(--le);padding:clamp(36px,4vw,56px) var(--le)}footer img{width:auto;height:44px}
+footer{background:var(--do);color:#fff;display:grid;grid-template-columns:minmax(0,22rem) auto auto;justify-content:space-between;gap:32px var(--le);padding:clamp(36px,4vw,56px) var(--le)}footer img{width:auto;height:44px}
 .ct-tiem{display:grid;gap:8px;align-content:start}.ct-tiem img{margin-bottom:12px}
 footer ul{margin:0;padding:0;list-style:none;columns:2;column-gap:clamp(32px,4vw,64px)}footer li{break-inside:avoid}footer li a{display:block;padding:.35em 0;text-decoration:none}footer li a:hover{text-decoration:underline}
+footer .ct-hang ul{columns:1}
 .day{display:none}
 
 /* ô xin phép cookie: đứng yên ở góc, không hiệu ứng, không đẩy nội dung; hai nút ngang nhau */
@@ -219,6 +247,10 @@ html:has(body.trang-cs){scroll-behavior:auto}
   .xp{left:0;right:0;bottom:calc(67px + env(safe-area-inset-bottom));width:auto;border-width:2px 0 0;padding:8px 12px 8px var(--le);gap:6px}.xp p{font-size:.86rem;line-height:1.35;padding-right:2px}.xp .nut{padding-inline:.75em;font-size:.9rem}
   body.co-xp{padding-bottom:calc(141px + env(safe-area-inset-bottom))}
   .noi .sao{grid-column:1/-1;order:3;margin-top:-8px;font-size:.95rem}
+  .nh-dau{grid-template-columns:1fr;min-height:0}.nh-dau h1{font-size:min(14.6vw,7rem)}.nh-dau figure{aspect-ratio:1}.nh-giay-tay .nh-dau figure{aspect-ratio:3/2}.nh-dau > div{padding:20px var(--le) 26px}.nh-dau div > p{font-size:1.08rem}
+  .nh-kieu-chu{grid-template-columns:1fr}.nh-kieu ul,.nh-giay-tay .nh-kieu ul{grid-template-columns:1fr 1fr;gap:28px 12px}.nh-giay-bata .nh-kieu ul,.nh-tui-xach .nh-kieu ul{grid-template-columns:1fr}
+  .trang-nh .nh-kieu figcaption{font-size:min(5.2vw,1.5rem)}.nh-kieu li > p{font-size:.97rem;line-height:1.45}
+  .nh-meo dl div{grid-template-columns:1fr}.nh-bon{grid-template-columns:1fr 1fr}.nh-bon span{font-size:1.5rem}
   .gt{grid-template-columns:1fr}.gt li a{grid-template-columns:1fr;padding:.8em 0 .75em}
   .trang-gc .cuoi-chu h1{font-size:min(14.6vw,7rem)}.cuoi-chu .xem{display:inline-block;margin-left:0;padding-right:1em}
   .gc-luoi{grid-template-columns:1fr;gap:40px;padding-inline:0}.gc-luoi li{grid-template-columns:1fr 2fr;grid-template-rows:auto auto}

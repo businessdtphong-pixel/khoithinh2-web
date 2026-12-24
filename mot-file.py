@@ -37,6 +37,7 @@ h = re.sub(r'<link rel="stylesheet"[^>]*>', lambda m: f"<style>\n:root{{color-sc
 h = re.sub(r'(src|href)="((?:img/|logo)[^"]+)"', lambda m: f'{m[1]}="{uri(m[2])}"', h)
 h = re.sub(r'<script src="app.js[^>]*></script>', lambda m: f"<script>\nconst ANH = {json.dumps(anh)};\n{js}{DOI}</script>", h)
 h = re.sub(r'<script src="do.js[^>]*></script>', lambda m: "<script>\n" + (S/"do.js").read_text(encoding="utf-8").replace('href="chinh-sach.html#', 'href="#') + "</script>", h)
+for t in ('giay-tay', 'giay-nu', 'giay-bata', 'tui-xach'): h = h.replace(f'href="{t}.html"', f'href="https://khoithinh2.vn/{t}.html"')
 left = re.findall(r'(?:src|href)="(?!data:|https?:|#|tel:|\$)[^"]*"', h); assert not left, left
 o = R/"xem-truoc"/"khoi-thinh-2.html"; o.parent.mkdir(exist_ok=True); o.write_text(h, encoding="utf-8", newline="\n")
 print(round(o.stat().st_size/2**20, 1), "MB,", h.count("data:"), "data URI")

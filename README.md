@@ -9,3 +9,7 @@
 - Đổi ảnh: sửa `anh.py`, chạy `python anh.py` rồi `python build.py`. Thư mục ảnh gốc `anh-goc/` chỉ giữ ở máy, không đưa lên repo.
 - 8 mẫu trên kệ còn hàng theo KiotViet ngày 23/12/2026. Hết mẫu nào thì xóa dòng đó trong `GIAY`.
 - Không ghi giá, chất liệu hay bảo hành khi chưa được duyệt.
+
+## Trang nhóm hàng
+
+Giày tây, giày nữ, giày bata, túi xách: chữ và ảnh nằm trong `nhom.py`, khung trang ở `src/nhom.html`. Sửa xong chạy `python build.py`.
