@@ -8,6 +8,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 R = pathlib.Path(__file__).parent; S = R/"site"; CU = R.parent/"khoithinh2-landing"/"assets"
 URL = (sys.argv[1] if len(sys.argv) > 1 else "https://khoithinh2.n4.tinhgon.xyz").rstrip("/")
 MAP = "https://www.google.com/maps/dir/?api=1&amp;destination=Kh%C3%B4i%20Th%E1%BB%8Bnh%202%2C%20159%20Ph%E1%BA%A1m%20V%C4%83n%20%C4%90%E1%BB%93ng%2C%20Long%20Hoa%2C%20T%C3%A2y%20Ninh"
+BANDO = MAP.replace("dir/?api=1&amp;destination=", "search/?api=1&amp;query=")
+ZALO = "https://zalo.me/3329908074667626624"  # Zalo OA "Cửa hàng Khôi Thịnh 2"
 # Mẫu còn hàng theo KiotViet ngày 23/12/2026. Hết hàng thì xóa dòng đó rồi chạy lại.
 GIAY = [
  ("9189", "9189", "Giày tây cột dây, đen", "Đôi giày dành cho những ngày quan trọng. Thân đen, mũi trơn đánh bóng, cột dây gọn gàng.", ["Một đôi 9189 đen đặt cạnh nhau", "Hai chiếc 9189 đen nhìn nghiêng"]),
@@ -36,7 +38,7 @@ CUOI = [
 # Trang chính sách: thứ tự này dùng cho mục lục và chân trang của cả ba trang
 CS = [("bao-mat", "Chính sách bảo mật"), ("than-thiet", "Chương trình khách hàng thân thiết"), ("bao-hanh", "Chính sách bảo hành"), ("doi-hang", "Chính sách đổi sản phẩm"), ("hau-mai", "Chế độ hậu mãi"), ("van-chuyen", "Chính sách vận chuyển và giao nhận"), ("thanh-toan", "Chính sách thanh toán")]
 HANG = "giày, dép, dây nịt, túi xách, bóp ví, balo, vali, nón, đồ chơi, đồng hồ và kẹp tóc (trừ kẹp thun)"
-CHAN_TRANG = '<footer><div class="ct-tiem"><img src="logo.svg" width="240" height="56" alt="Khôi Thịnh 2" loading="lazy"><p>159 Phạm Văn Đồng, Long Hoa, Tây Ninh</p><p><a href="lich-su.html">Lịch sử cửa hàng</a></p><p>© 2026 Khôi Thịnh 2</p></div><nav aria-label="Chính sách"><ul>' + "".join(f'<li><a href="chinh-sach.html#{i}">{t}</a></li>' for i, t in CS) + "</ul></nav></footer>"
+CHAN_TRANG = '<footer><div class="ct-tiem"><img src="logo.svg" width="240" height="56" alt="Khôi Thịnh 2" loading="lazy"><p>159 Phạm Văn Đồng, Long Hoa, Tây Ninh</p><p><a href="lich-su.html">Về chúng tôi</a></p><p>© 2026 Khôi Thịnh 2</p></div><nav aria-label="Chính sách"><ul>' + "".join(f'<li><a href="chinh-sach.html#{i}">{t}</a></li>' for i, t in CS) + "</ul></nav></footer>"
 e = html.escape
 def lon(m):
     f = max(S.glob(f"img/ke-{m}-*.webp"), key=lambda p: int(p.stem.split("-")[-1])); return f"img/{f.name}", *Image.open(f).size
@@ -59,7 +61,7 @@ RG = {"vietnamese": "U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1
 css = css.replace("%%BVP%%", "\n".join(f'@font-face{{font-family:"Be Vietnam Pro";src:url(fonts/bvp-{w}-{k}.woff2) format("woff2");font-weight:{w};font-display:swap;unicode-range:{u}}}' for w in (400, 600) for k, u in RG.items()))
 h = (R/"src/index.html").read_text(encoding="utf-8"); ls = (R/"src/lich-su.html").read_text(encoding="utf-8"); cs = (R/"src/chinh-sach.html").read_text(encoding="utf-8")
 assert re.findall(r'<section id="([^"]+)">\n  <h2>([^<]+)', cs) == CS, "mục lục lệch với trang chính sách"
-h, ls, cs = (x.replace("%%CHAN_TRANG%%", CHAN_TRANG) for x in (h, ls, cs)); cao = lambda n: str(Image.open(S/"img"/n).height)
+h, ls, cs = (x.replace("%%CHAN_TRANG%%", CHAN_TRANG).replace("%%ZALO%%", ZALO).replace("%%BANDO%%", BANDO) for x in (h, ls, cs)); cao = lambda n: str(Image.open(S/"img"/n).height)
 for k, x in {"MAP": MAP, "URL": URL, "V": "@@V@@", "H_CD": cao("ls-chinh-dien-2000.webp"), "H_GD": cao("ls-goc-duong-1400.webp"), "H_BH": cao("ls-bang-hieu-1400.webp")}.items(): ls = ls.replace(f"%%{k}%%", x)
 for k, x in {"KE": ke, "CUOI": cuoi, "MOTA": e(data["c5387"]["mota"]), "SO_CUOI": str(len(CUOI)), "GOC": goc, "CHAN": chan, "DS": ds, "TIEM": tiem, "MAP": MAP, "URL": URL, "V": "@@V@@", "KE_C5387": lon("c5387")[0], "DATA": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}.items(): h = h.replace(f"%%{k}%%", x)
 for k, x in {"MAP": MAP, "URL": URL, "V": "@@V@@", "HANG": HANG, "MUC_CS": "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in CS)}.items(): cs = cs.replace(f"%%{k}%%", x)
