@@ -40,3 +40,18 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) ten.forEach((a, id) => id === e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
 }), { rootMargin: '-50% 0px -50% 0px' });
 document.querySelectorAll('.tiem-anh figure').forEach(f => io.observe(f));
+
+// giày cưới: nút lật từng bộ, số thứ tự chạy theo chỗ đang kéo tới
+const dai = document.getElementById('cuoi-dai'), bo = [...dai.children], soBo = document.getElementById('cuoi-so'), lat = [...document.querySelectorAll('[data-lat]')];
+let dich = null, hen;                       // bộ đang lướt tới, để bấm nhanh liên tiếp vẫn cộng dồn
+const nghi = () => { clearTimeout(hen); hen = setTimeout(() => { dich = null; }, 250); };
+const cho = b => b.offsetLeft - bo[0].offsetLeft;
+const cuoiDai = () => dai.scrollLeft >= dai.scrollWidth - dai.clientWidth - 4;
+const boDang = () => cuoiDai() ? bo.length - 1 : Math.max(0, bo.findLastIndex(b => cho(b) <= dai.scrollLeft + 40));
+const capNhat = () => { const i = boDang(); if (soBo.textContent !== String(i + 1)) soBo.textContent = i + 1; lat[0].disabled = dai.scrollLeft < 4; lat[1].disabled = cuoiDai(); };
+lat.forEach(n => n.addEventListener('click', () => {
+  const k = Math.min(bo.length - 1, Math.max(0, (dich ?? boDang()) + Number(n.dataset.lat)));
+  dich = k; nghi();
+  dai.scrollTo({ left: cho(bo[k]), behavior: giam.matches ? 'auto' : 'smooth' });
+}));
+dai.addEventListener('scroll', () => { capNhat(); if (dich !== null) nghi(); }, { passive: true }); capNhat();

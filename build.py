@@ -10,22 +10,37 @@ URL = (sys.argv[1] if len(sys.argv) > 1 else "https://khoithinh2.n4.tinhgon.xyz"
 MAP = "https://www.google.com/maps/dir/?api=1&amp;destination=Kh%C3%B4i%20Th%E1%BB%8Bnh%202%2C%20159%20Ph%E1%BA%A1m%20V%C4%83n%20%C4%90%E1%BB%93ng%2C%20Long%20Hoa%2C%20T%C3%A2y%20Ninh"
 # Mẫu còn hàng theo KiotViet ngày 23/12/2026. Hết hàng thì xóa dòng đó rồi chạy lại.
 GIAY = [
- ("9189", "9189", "Giày tây cột dây, đen", "Giày tây cột dây, thân đen, mũi trơn đánh bóng.", ["Một đôi 9189 đen đặt cạnh nhau", "Hai chiếc 9189 đen nhìn nghiêng"]),
- ("c5387", "C5387", "Giày tây đôn cột dây, đen", "Giày tây đôn, cột dây, mũi trơn. Bên hông có hàng lỗ nhỏ chạy theo đường may.", ["Một đôi C5387 đen", "Cận cảnh dây và đường may C5387", "Mặt đế C5387"]),
- ("c5386", "C5386", "Giày tây đôn xỏ chân, đen", "Giày tây đôn, xỏ chân là đi, không cần cột dây. Lót trong in tên Khôi Thịnh 2.", ["Một đôi C5386 đen", "C5386 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Mặt giày và mặt đế C5386"]),
- ("r0815", "R0815", "Giày mọi, nâu", "Giày mọi nâu, mặt giày có vân, chỉ may nổi chạy quanh mũi.", ["Một đôi R0815 nâu", "R0815 nâu nhìn từ trên chếch xuống", "Hai chiếc R0815 nâu nhìn nghiêng"]),
- ("r0555", "R0555", "Giày mọi, đen", "Giày mọi đen, chỉ may nổi quanh mũi. Mặt đế chia ô vuông.", ["Một đôi R0555 đen", "R0555 đen nhìn từ trên", "Mặt giày và mặt đế chia ô của R0555"]),
- ("b221", "B221", "Sapo, nâu", "Sapo nâu, hở gót, chỉ may nổi quanh mũi. Lót in tên Khôi Thịnh 2.", ["Một đôi sapo B221 nâu", "B221 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh mũi giày B221"]),
- ("b222", "B222", "Sapo khóa ngang, đen", "Sapo đen, hở gót, khóa ngang cùng màu. Lót in tên Khôi Thịnh 2.", ["Sapo B222 đen nhìn nghiêng", "B222 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh khóa ngang B222"]),
- ("b198", "B198", "Sapo trơn, nâu", "Sapo nâu mặt trơn, hở gót, chỉ may nổi quanh mũi. Tiệm có thêm màu đen.", ["Một đôi sapo B198 nâu", "B198 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh đường may B198"]),
+ ("9189", "9189", "Giày tây cột dây, đen", "Đôi giày dành cho những ngày quan trọng. Thân đen, mũi trơn đánh bóng, cột dây gọn gàng.", ["Một đôi 9189 đen đặt cạnh nhau", "Hai chiếc 9189 đen nhìn nghiêng"]),
+ ("c5387", "C5387", "Giày tây đôn cột dây, đen", "Cao hơn một chút, tự tin hơn nhiều. Dáng cột dây mũi trơn, thêm hàng lỗ nhỏ bên hông cho đỡ đơn điệu.", ["Một đôi C5387 đen", "Cận cảnh dây và đường may C5387", "Mặt đế C5387"]),
+ ("c5386", "C5386", "Giày tây đôn xỏ chân, đen", "Muốn cao thêm mà ngại cột dây thì chọn đôi này. Xỏ chân là đi, lót trong in tên Khôi Thịnh 2.", ["Một đôi C5386 đen", "C5386 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Mặt giày và mặt đế C5386"]),
+ ("r0815", "R0815", "Giày mọi, nâu", "Xỏ vào là đi. Màu nâu ấm, mặt có vân, mang với quần kaki rất hợp.", ["Một đôi R0815 nâu", "R0815 nâu nhìn từ trên chếch xuống", "Hai chiếc R0815 nâu nhìn nghiêng"]),
+ ("r0555", "R0555", "Giày mọi, đen", "Màu đen dễ phối, đi làm hay đi chơi đều ổn. Chỉ may nổi quanh mũi, mặt đế chia ô vuông.", ["Một đôi R0555 đen", "R0555 đen nhìn từ trên", "Mặt giày và mặt đế chia ô của R0555"]),
+ ("b221", "B221", "Sapo, nâu", "Bước ra ngoài thật nhanh mà vẫn chỉn chu. Sapo nâu hở gót, chỉ may nổi quanh mũi, lót in tên Khôi Thịnh 2.", ["Một đôi sapo B221 nâu", "B221 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh mũi giày B221"]),
+ ("b222", "B222", "Sapo khóa ngang, đen", "Điểm nhấn nằm ở chiếc khóa ngang cùng màu. Sapo đen hở gót, nhìn gọn mà vẫn có nét riêng.", ["Sapo B222 đen nhìn nghiêng", "B222 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh khóa ngang B222"]),
+ ("b198", "B198", "Sapo trơn, nâu", "Càng trơn càng dễ mang. Sapo nâu hở gót, chỉ may nổi quanh mũi. Tiệm có thêm màu đen.", ["Một đôi sapo B198 nâu", "B198 nhìn từ trên, lót in chữ Khôi Thịnh 2", "Cận cảnh đường may B198"]),
 ]
 CHAN = [("c5387", "Người mẫu mang C5387 với quần tây đen"), ("r0815", "Người mẫu mang R0815 nâu với quần kaki, thấy mặt đế"), ("c5386", "Người mẫu mang C5386 với quần tây đen"), ("r0555", "Người mẫu mang R0555 đen với quần kaki")]
 TIEM = [("giay-tay", "Giày tây, giày mọi", "Kệ giày mọi nam màu kem, đen, nâu"), ("sapo", "Sapo", "Kệ sapo nam đen, xám, nâu"), ("dep-nam", "Dép nam", "Kệ dép quai ngang nam"), ("sneaker", "Sneaker", "Tường đỏ trưng bày sneaker"), ("cao-got", "Cao gót, sandal", "Kệ cao gót và sandal nữ"), ("bup-be", "Búp bê, giày quai", "Kệ giày búp bê và giày quai cài nữ"), ("be-gai", "Giày bé gái", "Kệ giày bé gái có nơ và quai cài")]
+# Bộ sưu tập giày cưới 2026: mỗi bộ là một cặp (hoặc một mẫu) kèm mọi ảnh của nó, c = chung đôi, r = chú rể, d = cô dâu
+CUOI = [
+ ("Giày tây đen bóng xỏ chân, cao gót kem thắt nơ", "c6422 c6421 d6427"),
+ ("Giày tây nâu cột dây, cao gót vàng ánh kim", "c6430 c6428"),
+ ("Giày tây đen bóng cột dây, cao gót bạc quai hậu", "c6437 c6436 r6442 r6443"),
+ ("Giày tây đen cột dây, sục cao gót bạc", "c6450 c6449 r6452 r6451 r6453 d6454 d6459"),
+ ("Giày tây nâu cột dây, cao gót trắng quai cổ chân", "c6462 c6461 c6464"),
+ ("Giày tây đen đế dày, sandal kem cao gót", "c6472 c6470 c6473"),
+ ("Giày đen vân cá sấu xỏ chân, cao gót kem đính hoa", "c6485 c6482 c6483 c6479 c6481"),
+ ("Giày tây đen đục lỗ, cao gót ren trắng", "c6488 c6487 r6497"),
+ ("Giày tây đen mũi ngang cho chú rể", "r6500 r6498"),
+]
 e = html.escape
 def lon(m):
     f = max(S.glob(f"img/ke-{m}-*.webp"), key=lambda p: int(p.stem.split("-")[-1])); return f"img/{f.name}", *Image.open(f).size
 def nho(m): return Image.open(S/f"img/ke-{m}-360.webp").size
 
+def alt_cuoi(t, k): a = t.split(", "); return t if k == "c" or len(a) < 2 else a[0] if k == "r" else a[1][0].upper()+a[1][1:]
+cuoi = "".join(f'<li><h3>{e(t)}</h3><div>' + "".join(f'<img src="img/cuoi-{f[1:]}-960.webp" srcset="img/cuoi-{f[1:]}-480.webp 480w, img/cuoi-{f[1:]}-960.webp 960w" sizes="(max-width:800px) 78vw, 56vh" width="960" height="1280" loading="lazy" alt="{e(alt_cuoi(t, f[0]))}, ảnh {i+1}">' for i, f in enumerate(fs.split())) + "</div></li>" for t, fs in CUOI)
+assert sorted(f[1:] for _, fs in CUOI for f in fs.split()) == sorted(p.stem.split("-")[1] for p in S.glob("img/cuoi-*-960.webp")), "thiếu hoặc thừa ảnh giày cưới"
 data = {}
 for m, ma, ten, mota, alts in GIAY:
     f, w, h = lon(m); data[m] = dict(ma=ma, ten=ten, mota=mota, lon=f, w=w, h=h, goc=[[f"goc-{m}-{i+1}", a] for i, a in enumerate(alts)])
@@ -41,7 +56,7 @@ css = css.replace("%%BVP%%", "\n".join(f'@font-face{{font-family:"Be Vietnam Pro
 v = hashlib.sha1((css+js).encode()).hexdigest()[:8]
 h = (R/"src/index.html").read_text(encoding="utf-8"); ls = (R/"src/lich-su.html").read_text(encoding="utf-8"); cao = lambda n: str(Image.open(S/"img"/n).height)
 for k, x in {"MAP": MAP, "URL": URL, "V": v, "H_CD": cao("ls-chinh-dien-2000.webp"), "H_GD": cao("ls-goc-duong-1400.webp"), "H_BH": cao("ls-bang-hieu-1400.webp")}.items(): ls = ls.replace(f"%%{k}%%", x)
-for k, x in {"KE": ke, "GOC": goc, "CHAN": chan, "DS": ds, "TIEM": tiem, "MAP": MAP, "URL": URL, "V": v, "KE_C5387": lon("c5387")[0], "DATA": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}.items(): h = h.replace(f"%%{k}%%", x)
+for k, x in {"KE": ke, "CUOI": cuoi, "MOTA": e(data["c5387"]["mota"]), "SO_CUOI": str(len(CUOI)), "GOC": goc, "CHAN": chan, "DS": ds, "TIEM": tiem, "MAP": MAP, "URL": URL, "V": v, "KE_C5387": lon("c5387")[0], "DATA": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}.items(): h = h.replace(f"%%{k}%%", x)
 assert "%%" not in h+css+ls, re.findall("%%.*?%%", h+css+ls)
 (S/"lich-su.html").write_text(ls, encoding="utf-8", newline="\n")
 (S/"index.html").write_text(h, encoding="utf-8", newline="\n"); (S/"style.css").write_text(css, encoding="utf-8", newline="\n"); (S/"app.js").write_text(js, encoding="utf-8", newline="\n")
