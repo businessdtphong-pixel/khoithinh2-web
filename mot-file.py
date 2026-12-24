@@ -9,16 +9,16 @@ h = re.sub(r'<link rel="(canonical|preload)"[^>]*>\n', "", h); h = re.sub(r'<met
 h = re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", h)
 h = h.replace(", viewport-fit=cover", "").replace('<meta name="description"', '<meta name="claude:search" content="Bản xem trước landing page cửa hàng giày Khôi Thịnh 2 ở Tây Ninh. Kệ giày đỏ trắng, bấm một đôi để phóng to và xem các góc chụp studio, xem ảnh lên chân, đi một vòng cửa hàng bằng ảnh thật, địa chỉ và Zalo.">\n<meta name="description"', 1)
 h = re.sub(r' srcset="[^"]*" sizes="[^"]*"', "", h)
-# gộp trang lịch sử vào cùng file, đổi qua lại bằng #lich-su
+# gộp trang lịch sử, chính sách vào cùng file, đổi qua lại bằng #lich-su, #chinh-sach
 ls = (S/"lich-su.html").read_text(encoding="utf-8"); than = lambda x: re.search(r"<body[^>]*>(.*?)(?=<script|</body>)", x, re.S)[1]
-b1, b2 = than(h), re.sub(r' srcset="[^"]*" sizes="[^"]*"', "", than(ls))
-b2 = b2.replace('href="index.html#', 'href="#').replace('href="index.html"', 'href="#ke"')
-h = h.replace(b1, f'\n<div id="v-chinh">{b1}</div>\n<div id="v-ls" class="trang-ls" hidden>{b2}</div>\n').replace('href="lich-su.html"', 'href="#lich-su"')
+cs = (S/"chinh-sach.html").read_text(encoding="utf-8")
+b1, b2, b3 = than(h), re.sub(r' srcset="[^"]*" sizes="[^"]*"', "", than(ls)), than(cs)
+b2, b3 = (b.replace('href="index.html#', 'href="#').replace('href="index.html"', 'href="#ke"') for b in (b2, b3))
+h = h.replace(b1, f'\n<div id="v-chinh">{b1}</div>\n<div id="v-ls" class="trang-ls" hidden>{b2}</div>\n<div id="v-cs" class="trang-cs" hidden>{b3}</div>\n').replace('href="lich-su.html"', 'href="#lich-su"').replace('href="chinh-sach.html#', 'href="#')
 DOI = """
 const doiTrang = () => {
-  const id = location.hash.slice(1), l = id === 'lich-su' || id.startsWith('ls-');
-  document.getElementById('v-ls').hidden = !l; document.getElementById('v-chinh').hidden = l;
-  const t = id && id !== 'lich-su' && document.getElementById(id);
+  const id = location.hash.slice(1), t = id && document.getElementById(id), v = id === 'lich-su' ? 'v-ls' : t?.closest('#v-ls,#v-cs')?.id || 'v-chinh';
+  for (const x of ['v-chinh', 'v-ls', 'v-cs']) document.getElementById(x).hidden = x !== v;
   if (t) t.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' });
 };
 addEventListener('hashchange', doiTrang); if (location.hash) doiTrang();
