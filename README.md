@@ -16,6 +16,14 @@ Giày tây, giày nữ, giày bata, túi xách: chữ và ảnh nằm trong `nho
 
 `site/google28e8a1707a0c7fef.html` là tệp xác minh Google Search Console: giữ nguyên tên và nội dung, không xóa (xóa là mất quyền xác minh).
 
+## Bản tiếng Anh
+
+- `site/en/` do máy dựng từ chính trang tiếng Việt, không sửa tay. Hai bản luôn cùng bố cục, cùng ảnh.
+- Lời dịch nằm trong `tieng_anh.py`: mỗi dòng một câu tiếng Việt và câu tiếng Anh. Sửa hay thêm chữ tiếng Việt ở đâu cũng được, rồi chạy `python build.py`: thiếu câu tiếng Anh nào thì build dừng và in câu đó ra để thêm vào bảng `D`. Tên riêng để nguyên thì ghi vào `GIU`. Tên trang tiếng Anh ở `TEP`.
+- `dich.py` là phần thay chữ, đổi link, đổi số điện thoại sang +84. Chữ do JS viết ra (giờ mở cửa, ô cookie, mô tả ảnh) có sẵn hai thứ tiếng trong `src/do.js` và `src/app.js`.
+- Nút đổi ngôn ngữ (`.nn`) nằm ở đầu mọi trang, đổi xong vẫn đứng đúng chỗ đang xem và đúng đôi đang chọn. Trang không tự đổi theo ngôn ngữ máy của khách.
+- Google biết hai bản là một nhờ thẻ `hreflang` ở đầu trang và `sitemap.xml`, đều do `build.py` ghi.
+
 ## Đầu trang, link cũ, bảo mật
 
 - Dòng địa chỉ và giờ mở cửa: `GHE` trong `build.py`, giờ tự đổi bằng `src/do.js`. Ngày cửa hàng nghỉ (Tết...) ghi vào `NGHI`, ví dụ `["2027-02-06"]`, rồi build lại. Đổi giờ mở cửa thì sửa cả `GHE`, `MO`/`DONG` trong `src/do.js` và các bảng giờ trong `src/`.

@@ -5,6 +5,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 from PIL import Image
 from nhom import TRANG, BON
+import dich
 sys.stdout.reconfigure(encoding="utf-8")
 R = pathlib.Path(__file__).parent; S = R/"site"; CU = R.parent/"khoithinh2-landing"/"assets"
 URL = (sys.argv[1] if len(sys.argv) > 1 else "https://khoithinh2.vn").rstrip("/")
@@ -104,21 +105,32 @@ for k, x in {"BANDO_LD": BANDO.replace("&amp;", "&"), "KE": ke, "KIEU": kieu, "C
 for k, x in {"MAP": MAP, "URL": URL, "V": "@@V@@", "HANG": HANG, "MUC_CS": "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in CS)}.items(): cs = cs.replace(f"%%{k}%%", x)
 loi = (R/"src/404.html").read_text(encoding="utf-8")
 for k, x in {"CHAN_TRANG": CHAN_TRANG, "GHE": GHE, "DAY": DAY, "BON": bon("giay-cuoi"), "ZALO": ZALO, "BANDO": BANDO, "MAP": MAP, "V": "@@V@@"}.items(): loi = loi.replace(f"%%{k}%%", x)
-tat_nh = "".join(nh.values()) + loi; assert "%%" not in h+css+ls+cs+gc+dem+tat_nh, re.findall("%%.*?%%", h+css+ls+cs+gc+tat_nh)
+# mọi trang, rồi bản tiếng Anh của từng trang (dich.py + tieng_anh.py), nút đổi ngôn ngữ và thẻ báo Google hai bản là một cặp
+trang = {"index": h, **nh, "giay-cuoi": gc, "lich-su": ls, "chinh-sach": cs, "404": loi}
+dich.nap([t for t, _ in CUOI], DIEM=DIEM, DIEM_EN=DIEM.replace(",", "."), SO_DG=SO_DG, SO_CUOI=len(CUOI))
+anh_ = {t: dich.dich(t, x, URL) for t, x in trang.items()}
+if thua := dich.kiem(): print("Câu dịch không còn dùng:", *thua, sep="\n  ")
+def ghep(t, x, en):
+    vi_, en_ = "" if t in ("index", "404") else f"{t}.html", dich.duong(t)
+    nn = f'<a class="nn" href="/{vi_}" hreflang="vi" lang="vi" aria-label="Tiếng Việt"><span>Tiếng Việt</span><span>VI</span></a>' if en else f'<a class="nn" href="{en_}" hreflang="en" lang="en" aria-label="English"><span>English</span><span>EN</span></a>'
+    cap = "".join(f'<link rel="alternate" hreflang="{l}" href="{URL}/{d}">\n' for l, d in (("vi", vi_), ("en", en_), ("x-default", vi_)))
+    x = re.sub(r'(<link rel="canonical"[^>]*>\n)', lambda m: m[1] + cap, x)
+    x = re.sub(r'(<meta property="og:locale" content="[^"]*">\n)', lambda m: m[1] + f'<meta property="og:locale:alternate" content="{"vi_VN" if en else "en_US"}">\n', x)
+    return x.replace("<!--NN-->", nn)
+ra = {f"{t}.html": ghep(t, x, False) for t, x in trang.items()} | {"en/" + (f"{dich.TEP[t] or t}.html"): ghep(t, x, True) for t, x in anh_.items()}
+moi = "".join(ra.values()); assert "%%" not in moi+css+dem, re.findall("%%.*?%%", moi+css+dem)
 # trình duyệt giữ font, css, js rất lâu: nội dung đổi thì địa chỉ phải đổi theo
-vf = hashlib.sha1("".join(sorted(set(h+ls+cs+gc+tat_nh))).encode()).hexdigest()[:8]; css = css.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}")
+vf = hashlib.sha1("".join(sorted(set(moi))).encode()).hexdigest()[:8]; css = css.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}")
 v = hashlib.sha1((css+js+dem).encode()).hexdigest()[:8]
-h, ls, cs, gc = (x.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}").replace("@@V@@", v) for x in (h, ls, cs, gc))
-for k, x in {**nh, "404": loi}.items(): (S/f"{k}.html").write_text(x.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}").replace("@@V@@", v), encoding="utf-8", newline="\n")
-(S/"do.js").write_text(dem, encoding="utf-8", newline="\n"); (S/"giay-cuoi.html").write_text(gc, encoding="utf-8", newline="\n")
+(S/"en").mkdir(exist_ok=True)
+for k, x in ra.items(): (S/k).write_text(x.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}").replace("@@V@@", v), encoding="utf-8", newline="\n")
+(S/"do.js").write_text(dem, encoding="utf-8", newline="\n")
 (S/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n", encoding="utf-8", newline="\n")
-(S/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{URL}/{t}</loc></url>\n" for t in ("", *(f"{k}.html" for k in nh), "giay-cuoi.html", "lich-su.html", "chinh-sach.html")) + "</urlset>\n", encoding="utf-8", newline="\n")
-(S/"chinh-sach.html").write_text(cs, encoding="utf-8", newline="\n")
-(S/"lich-su.html").write_text(ls, encoding="utf-8", newline="\n")
-(S/"index.html").write_text(h, encoding="utf-8", newline="\n"); (S/"style.css").write_text(css, encoding="utf-8", newline="\n"); (S/"app.js").write_text(js, encoding="utf-8", newline="\n")
+(S/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{URL}/{t}</loc></url>\n" for t in [p.replace("index.html", "") for p in ra if "404" not in p]) + "</urlset>\n", encoding="utf-8", newline="\n")
+(S/"style.css").write_text(css, encoding="utf-8", newline="\n"); (S/"app.js").write_text(js, encoding="utf-8", newline="\n")
 
 # font tiêu đề: chỉ giữ ký tự trang dùng
-ttf = CU/"fonts"/"UTM-Swiss-721-Black-Condensed.ttf"; f = TTFont(ttf); cm = f.getBestCmap(); ch = set(h+ls+cs+gc+tat_nh) | set((h+ls+cs+gc+tat_nh).upper()) | set("0123456789")
+ttf = CU/"fonts"/"UTM-Swiss-721-Black-Condensed.ttf"; f = TTFont(ttf); cm = f.getBestCmap(); ch = set(moi) | set(moi.upper()) | set("0123456789")
 o = subset.Options(); o.flavor = "woff2"; o.layout_features = ["kern", "liga"]; sb = subset.Subsetter(o); sb.populate(unicodes=[ord(c) for c in ch if ord(c) in cm]); sb.subset(f); f.flavor = "woff2"; f.save(S/"fonts"/"utm-swiss.woff2")
 # logo chuẩn (vector gốc): biểu tượng + chữ, màu trắng, nằm ngang như trên bảng hiệu
 p = re.findall(r'<path fill-rule="\w+" d="([^"]+)"/>', (CU/"logo-full.svg").read_text()); assert len(p) == 45
@@ -126,4 +138,4 @@ r1 = lambda d: re.sub(r"-?\d+\.\d+", lambda m: ("%.1f" % float(m[0])).rstrip("0"
 mk, tx = "".join(map(r1, p[:4])), "".join(map(r1, p[4:26]))
 (S/"logo.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 96" fill="#fff"><path transform="scale(.413) translate(-173.4 -84.6)" d="{mk}"/><path transform="translate(112 13) scale(.72) translate(-80 -336)" d="{tx}"/></svg>')
 (S/"logo-tron.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="173.4 84.6 232.4 232.4"><path fill="#EF4038" d="{mk}"/></svg>')
-print("index", len(h.encode())//1024, "KB, font", (S/"fonts/utm-swiss.woff2").stat().st_size//1024, "KB, v", v, URL)
+print(len(ra), "trang, index", len(ra["index.html"].encode())//1024, "KB, font", (S/"fonts/utm-swiss.woff2").stat().st_size//1024, "KB, v", v, URL)

@@ -2,6 +2,7 @@ const D = JSON.parse(document.getElementById('du-lieu').textContent);
 const lon = document.getElementById('doi-lon'), goc = document.getElementById('goc');
 const nut = [...document.querySelectorAll('.tang-duoi button')];
 const giam = matchMedia('(prefers-reduced-motion: reduce)');
+const EN = document.documentElement.lang === 'en', IMG = EN ? '/img/' : 'img/';   // bản tiếng Anh nằm trong /en/
 let dang = 'c5387', luot = 0;
 
 function ghi(ma) {
@@ -11,8 +12,8 @@ function ghi(ma) {
   document.querySelectorAll('[data-ma]').forEach(e => { e.textContent = g.ma; });
   document.querySelector('[data-ten]').textContent = g.ten;
   document.querySelector('[data-mota]').textContent = g.mota;
-  Object.assign(lon, { src: g.lon, width: g.w, height: g.h, alt: `${g.ten}, mẫu ${g.ma}, nhìn nghiêng` });
-  goc.innerHTML = g.goc.map(([f, alt]) => `<figure><img src="img/${f}-1000.webp" srcset="img/${f}-560.webp 560w, img/${f}-1000.webp 1000w" sizes="(max-width:800px) 82vw, 34vw" width="1000" height="1000" loading="lazy" alt="${alt}"></figure>`).join('');
+  Object.assign(lon, { src: g.lon, width: g.w, height: g.h, alt: EN ? `${g.ten}, model ${g.ma}, side view` : `${g.ten}, mẫu ${g.ma}, nhìn nghiêng` });
+  goc.innerHTML = g.goc.map(([f, alt]) => `<figure><img src="${IMG}${f}-1000.webp" srcset="${IMG}${f}-560.webp 560w, ${IMG}${f}-1000.webp 1000w" sizes="(max-width:800px) 82vw, 34vw" width="1000" height="1000" loading="lazy" alt="${alt}"></figure>`).join('');
   goc.scrollLeft = 0;
 }
 

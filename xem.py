@@ -19,6 +19,6 @@ class M(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
     def send_error(s, code, *a):
         if code not in (403, 404): return super().send_error(code, *a)
-        b = (R/"site/404.html").read_bytes(); s.send_response(404); s.send_header("Content-Type", "text/html; charset=utf-8"); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b)
+        b = (R/("site/en/404.html" if s.path.startswith("/en/") else "site/404.html")).read_bytes(); s.send_response(404); s.send_header("Content-Type", "text/html; charset=utf-8"); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b)
     def log_message(s, *a): pass
 http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1]) if len(sys.argv) > 1 else 5199), M).serve_forever()
