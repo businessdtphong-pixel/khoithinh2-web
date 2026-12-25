@@ -99,7 +99,26 @@ css = css.replace("%%BVP%%", "\n".join(f'@font-face{{font-family:"Be Vietnam Pro
 h = (R/"src/index.html").read_text(encoding="utf-8"); ls = (R/"src/lich-su.html").read_text(encoding="utf-8"); cs = (R/"src/chinh-sach.html").read_text(encoding="utf-8"); gc = (R/"src/giay-cuoi.html").read_text(encoding="utf-8")
 assert re.findall(r'<section id="([^"]+)">\n  <h2>([^<]+)', cs) == CS, "mục lục lệch với trang chính sách"
 h, ls, cs, gc = (x.replace("%%CHAN_TRANG%%", CHAN_TRANG).replace("%%ZALO%%", ZALO).replace("%%BANDO%%", BANDO).replace("%%SAO%%", SAO).replace("%%DIEM%%", DIEM).replace("%%SO_DG%%", SO_DG).replace("%%SO_CUOI%%", str(len(CUOI))).replace("%%DC%%", DC).replace("%%GHE%%", GHE).replace("%%DAY%%", DAY).replace("%%BON%%", bon("giay-cuoi")) for x in (h, ls, cs, gc)); nh = {k: x.replace("%%CHAN_TRANG%%", CHAN_TRANG).replace("%%ZALO%%", ZALO).replace("%%BANDO%%", BANDO).replace("%%SAO%%", SAO).replace("%%DC%%", DC).replace("%%GHE%%", GHE).replace("%%DAY%%", DAY) for k, x in nh.items()}; cao = lambda n: str(Image.open(S/"img"/n).height)
-for k, x in {"MAP": MAP, "URL": URL, "V": "@@V@@", "H_CD": cao("ls-chinh-dien-2000.webp"), "H_GD": cao("ls-goc-duong-1400.webp"), "H_BH": cao("ls-bang-hieu-1400.webp")}.items(): ls = ls.replace(f"%%{k}%%", x)
+# Về chúng tôi: cùng một góc đường qua từng năm. Cảnh Google phải nhúng thẳng từ Google (không được chụp màn hình đưa lên web), chỉ tải khi khách bấm năm đó.
+# Mỗi dòng: mã, ngày, câu kể, rồi hoặc (mã cảnh Google, vĩ độ, hướng nhìn, độ ngước, độ phóng), canh sao cho mái gạch nằm cùng một chỗ ở mọi năm, hoặc (ảnh của mình, các cỡ, mô tả, ghi chú)
+NAM = [
+ ("2017", "5/2017", "Sân trước kín xe. Dòng “Đỉnh cao của chất lượng” đã nằm trên bảng hiệu.", ("G8nEzU5nUFtZzQB0tuiJNg", 11.2862235, 195, 12, .85)),
+ ("2020", "5/2020", "Cửa hàng mở rộng sang bên phải, thêm một gian kính lớn.", ("s1H6VFKvxBo-cbIGYCpg6A", 11.2862216, 195.5, 12, .8)),
+ ("2024", "8/2024", "Những tháng cuối của mặt tiền cũ.", ("ls-2024", (900, 1800), "Mặt tiền cũ của Khôi Thịnh 2 lúc chưa mở cửa, bảng hiệu chữ đỏ viền xanh, mái gạch đỏ trên nóc", "Ảnh: Thành Đức")),
+ ("sua", "4/2025", "Cửa hàng tạm nghỉ từ 07/04 đến 26/04 để làm lại mặt tiền.", ("fJxMRA0IBhrAimpmEbO9_g", 11.2862642, 191.5, 11, 1.05)),
+ ("moi", "27/04/2025", "Khai trương diện mạo mới.", ("ls-goc-duong", (700, 1400), "Cửa hàng Khôi Thịnh 2 nhìn từ góc đường, bảng hiệu chạy quanh ba mặt", "")),
+ ("nay", "6/2026", "Bạn ghé đúng góc đường này là gặp Khôi Thịnh 2.", ("Hu1Q5dN4JemhLyr8tE0Y-Q", 11.2862670, 191.5, 11, 1.05)),
+]
+MAC_DINH = "2024"
+def canh(m, ngay, x):
+    if isinstance(x[1], tuple):
+        f, co, alt, ghi = x; anh_ = f'<img src="img/{f}-{co[1]}.webp" srcset="' + ", ".join(f"img/{f}-{w}.webp {w}w" for w in co) + f'" sizes="(max-width:800px) 100vw, 62vw" width="{co[1]}" height="{cao(f"{f}-{co[1]}.webp")}" loading="lazy" alt="{e(alt)}">'
+        return f'      <figure class="c-{m}">{anh_}' + (f"<figcaption>{ghi}</figcaption>" if ghi else "") + "</figure>"
+    pano, vi, huong, nguoc, gan = x
+    return f'      <figure class="c-{m}"><iframe src="https://www.google.com/maps/embed?pb=!4v1766600000000!6m8!1m7!1s{pano}!2m2!1d{vi}!2d106.1262303!3f{huong}!4f{nguoc}!5f{gan}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Cửa hàng Khôi Thịnh 2, {ngay}, trên Google Street View"></iframe></figure>'
+nam_canh = "\n".join(canh(m, n, x) for m, n, _, x in NAM)
+nam_chon = "\n".join(f'      <label><input type="radio" name="nam" value="{m}"{" checked" if m == MAC_DINH else ""}><b>{n}</b><span>{c}</span></label>' for m, n, c, _ in NAM)
+for k, x in {"MAP": MAP, "URL": URL, "V": "@@V@@", "H_CD": cao("ls-chinh-dien-2000.webp"), "H_BC": cao("ls-bien-cu-1280.webp"), "NAM_CANH": nam_canh, "NAM_CHON": nam_chon, "H_BH": cao("ls-bang-hieu-1400.webp")}.items(): ls = ls.replace(f"%%{k}%%", x)
 for k, x in {"BO": bo, "MAP": MAP, "URL": URL, "V": "@@V@@"}.items(): gc = gc.replace(f"%%{k}%%", x)
 for k, x in {"BANDO_LD": BANDO.replace("&amp;", "&"), "KE": ke, "KIEU": kieu, "CUOI": cuoi, "MOTA": e(data["c5387"]["mota"]), "GOC": goc, "CHAN": chan, "DS": ds, "TIEM": tiem, "MAP": MAP, "URL": URL, "V": "@@V@@", "KE_C5387": lon("c5387")[0], "DATA": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}.items(): h = h.replace(f"%%{k}%%", x)
 for k, x in {"MAP": MAP, "URL": URL, "V": "@@V@@", "HANG": HANG, "MUC_CS": "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in CS)}.items(): cs = cs.replace(f"%%{k}%%", x)

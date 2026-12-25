@@ -189,6 +189,27 @@ footer .mo-xp{text-decoration:none;padding:.2em 0}footer .mo-xp:hover{text-decor
 .ls-goc h2{font-size:clamp(5rem,13vw,12rem);line-height:.95;color:var(--do)}
 .ls-lon{font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.4;font-weight:600;margin-block:.6em;max-width:24ch}
 .ls-goc img{width:100%;height:100%;min-height:min(78svh,46vw);object-fit:cover;object-position:62% center}
+/* cùng một góc đường qua từng năm: bấm năm nào hiện cảnh năm đó, không cần js */
+.ls-nam{background:var(--muc);color:#fff;padding-top:clamp(56px,8vw,120px)}
+.ls-nam :focus-visible{outline-color:#fff}
+.ls-nam-dau{display:grid;grid-template-columns:3fr 2fr;gap:16px var(--le);align-items:end;padding:0 var(--le) clamp(24px,3.4vw,48px)}
+.ls-nam-dau h2 span{display:block}.ls-nam-dau p{font-size:1.1rem;max-width:44ch}
+.ls-nam-than{display:grid;grid-template-columns:62fr 38fr}
+.ls-canh{position:relative;min-height:41.4vw;background:#2E2F33}
+.ls-canh figure{position:absolute;inset:0;display:none}
+.ls-canh img,.ls-canh iframe{width:100%;height:100%;object-fit:cover;object-position:center top;border:0;display:block}
+.ls-nam-than:has([value="2017"]:checked) .c-2017,.ls-nam-than:has([value="2020"]:checked) .c-2020,.ls-nam-than:has([value="2024"]:checked) .c-2024,.ls-nam-than:has([value="sua"]:checked) .c-sua,.ls-nam-than:has([value="moi"]:checked) .c-moi,.ls-nam-than:has([value="nay"]:checked) .c-nay{display:block}
+.ls-chon{border:0;margin:0;padding:0;min-width:0;display:grid;grid-auto-rows:1fr}
+.ls-chon legend{position:absolute;left:-999px}
+.ls-chon label{position:relative;display:grid;align-content:center;gap:.2em;padding:.7em var(--le) .7em clamp(18px,2.2vw,36px);border-bottom:1px solid #ffffff38;cursor:pointer;transition:background .2s}
+.ls-chon label:first-of-type{border-top:1px solid #ffffff38}
+.ls-chon input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ls-chon b{font:900 clamp(1.5rem,2.3vw,2.3rem)/1.1 var(--to)}
+.ls-chon span{color:#C9CCD1;line-height:1.45;max-width:44ch}
+.ls-chon label:hover{background:#2E2F33}
+.ls-chon label:has(:checked){background:var(--do)}.ls-chon label:has(:checked) span{color:#fff}
+.ls-chon label:has(:focus-visible){outline:3px solid #fff;outline-offset:-3px}
+.ls-nam-nho{padding:1.1rem var(--le) 1.4rem;font-size:.94rem;color:#C9CCD1}
 .ls-doi{background:var(--tuong);padding:clamp(56px,8vw,120px) var(--le)}
 .ls-doi h2{font-size:clamp(2rem,4.3vw,4.1rem);line-height:1.24;max-width:24em}
 .ls-doi small{display:block;font:600 1rem/1.4 "Be Vietnam Pro",system-ui,sans-serif;margin-bottom:.35em}
@@ -243,6 +264,8 @@ html:has(body.trang-cs){scroll-behavior:auto}
   .ls-dau img{height:auto;aspect-ratio:1;object-position:62% center}
   .ls-goc,.ls-hang-chu,.ls-cuoi{grid-template-columns:1fr}
   .ls-goc > div{padding-bottom:32px}.ls-goc h2{font-size:38vw}.ls-goc img{min-height:0;height:auto;aspect-ratio:1}
+  .ls-nam-dau{grid-template-columns:1fr}.ls-nam-than{grid-template-columns:1fr}.ls-canh{position:sticky;top:64px;z-index:2;min-height:0;aspect-ratio:3/2}
+  .ls-chon label{padding-inline:var(--le)}.ls-chon b{font-size:1.7rem}
   .ls-doi tbody tr{display:grid;grid-template-columns:1fr 1fr;padding-block:.7rem}.ls-doi thead tr{display:grid;grid-template-columns:1fr 1fr}.ls-doi thead td{display:none}
   .ls-doi tr > :first-child{width:auto}.ls-doi tbody th{grid-column:1/-1;padding:0;font-size:.94rem}.ls-doi tbody td{font-size:min(7vw,2.4rem);padding:.15em .3em 0 0}
   .ls-ba img{aspect-ratio:3/5}.ls-ba span{padding-left:.6em;font-size:4.6vw}

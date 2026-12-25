@@ -94,7 +94,7 @@ if __name__ == "__main__":
     jobs += [(f"tiem-{m}", f, [700, 1400], None) for m, f in TIEM.items()]
     jobs += [(p.stem, p.stem, [480, 960], None) for p in sorted(G.glob("cuoi-*.jpg"))]
     jobs += [("mat-tien", "shop7", [900, 2000], (0, .04, 1, .9)), ("tui", "shop0", [700, 1300], (0, .12, 1, 1))]
-    jobs += [("ls-chinh-dien", "shop3", [900, 2000], (0, .1, .965, .95)), ("ls-goc-duong", "shop5", [700, 1400], (0, .13, .965, .97)), ("ls-bang-hieu", "shop8", [700, 1400], (0, .02, 1, .8))]
+    jobs += [("ls-chinh-dien", "shop3", [900, 2000], (0, .1, .965, .95)), ("ls-goc-duong", "shop5", [700, 1400], (0, .13, .965, .97)), ("ls-bang-hieu", "shop8", [700, 1400], (0, .02, 1, .8)), ("ls-2024", "cu2024", [900, 1800], None), ("ls-bien-cu", "cu2024", [640, 1280], (100/2560, 270/1920, 1380/2560, 1290/1920))]
     jobs += [(f"nh-{m}", f, [700, 1400], box) for m, (f, box) in NHOM.items()]
     if chi: jobs = [j for j in jobs if j[0].split("-")[0] in chi]
     with ProcessPoolExecutor(6) as ex:
