@@ -8,7 +8,13 @@ TU = r'<[^>]+>'
 ten_the = lambda t: re.match(r"</?(\w+)", t)[1].lower()
 thieu, dung, goc_D = {}, set(), set()
 
-def duong(tep): return "en/" + (f"{TEP[tep]}.html" if TEP[tep] else "")
+# địa chỉ sau tên miền: trang thường có đuôi .html, trang trong blog/ thì không
+def _dc(t): return t if not t or t.startswith("blog/") else f"{t}.html"
+def vi(tep): return "" if tep in ("index", "404") else "blog/" if tep == "blog/index" else _dc(tep)
+def duong(tep): return "en/" + _dc(TEP[tep])
+def tep_en(tep): return "blog/index" if tep == "blog/index" else TEP[tep] or tep
+NGUOC = {vi(t): t for t in TEP if t != "404"}
+THANG = "January February March April May June July August September October November December".split()
 
 def _tra(k):
     if k in D: dung.add(k); return D[k]
@@ -26,6 +32,7 @@ MAU = [
     (r"(.+), ảnh khác", lambda m: f"{tra(m[1])}, another photo"),
     (r"(.+), mã (\w+), tại Khôi Thịnh 2", lambda m: f"{tra(m[1])}, model {m[2]}, at Khôi Thịnh 2"),
     (r"([A-Z]?\d{3,}), (.+)", lambda m: f"{m[1]}, {tra(m[2])}"),
+    (r"Khôi Thịnh 2, (\d\d)/(\d\d)/(\d{4})\. Đọc khoảng (\d+) phút\.", lambda m: f"Khôi Thịnh 2, {THANG[int(m[2])-1]} {int(m[1])}, {m[3]}. {m[4]}\u00a0minute\u00a0read."),
     (r"Bộ (\d+)", lambda m: f"Set {m[1]}"),
     (r"Xem kỹ (\w+)", lambda m: f"See {m[1]} up close"),
     (r"(.+)\.", lambda m: (r := _tra(m[1])) and f"{r}."),
@@ -84,6 +91,7 @@ def _the(t, noi):
     t = re.sub(r'srcset="[^"]*"', lambda m: m[0].replace("img/", "/img/"), t)
     t = re.sub(r'\b(src|href)="((?:img/|fonts/|style\.css|app\.js|do\.js|logo)[^"]*)"', r'\1="/\2"', t)
     t = re.sub(r'\bhref="(/?)([\w-]+)\.html', lambda m: f'href="{m[1]}{TEP[m[2]] or "index"}.html' if m[2] in TEP else m[0], t)
+    t = re.sub(r'\bhref="(blog/[\w-]+)"', lambda m: f'href="{TEP[m[1]]}"', t)
     return t.replace('href="tel:0', 'href="tel:+84')
 
 def dich(tep, h, url):
@@ -94,7 +102,11 @@ def dich(tep, h, url):
             for g in d.values(): g.update(ten=tra(g["ten"], tep), mota=tra(g["mota"], tep), lon="/" + g["lon"], goc=[[f, tra(a, tep)] for f, a in g["goc"]])
             than = json.dumps(d, ensure_ascii=False).replace("<", "\\u003c")
         elif "BreadcrumbList" in than:
-            d = json.loads(than); a, b = d["itemListElement"]; a["item"] = f"{url}/en/"; b.update(name=tra(b["name"], tep), item=f"{url}/{duong(tep)}")
+            d = json.loads(than)
+            for b in d["itemListElement"]: b.update(name=tra(b["name"], tep), item=f"{url}/{duong(NGUOC[b['item'][len(url)+1:]])}")
+            than = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+        elif "BlogPosting" in than:
+            d = json.loads(than); d.update(headline=tra(d["headline"], tep), description=tra(d["description"], tep), inLanguage="en", mainEntityOfPage=f"{url}/{duong(tep)}")
             than = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
         return f"{_the(mo, tep)}{than}</script>"
     kho = []
@@ -107,7 +119,9 @@ def dich(tep, h, url):
     ra += _chay(g, tep)
     ra = re.sub(r"<!--(\d+)-->", lambda m: kho[int(m[1])], ra)
     ra = ra.replace('<html lang="vi">', '<html lang="en">').replace('content="vi_VN"', 'content="en_US"').replace('<base href="/">', '<base href="/en/">').replace('href="/#', 'href="/en/#')
-    cu, moi = (f"{url}/" if tep == "index" else f"{url}/{tep}.html"), f"{url}/{duong(tep)}"
+    for t in TEP:  # ảnh khi chia sẻ link bài blog có chữ, nên mỗi thứ tiếng một ảnh
+        if t[:5] == "blog/" and t != "blog/index": ra = ra.replace(f"img/og-{t[5:]}.jpg", f"img/og-{TEP[t][5:]}.jpg")
+    cu, moi = f"{url}/{vi(tep)}", f"{url}/{duong(tep)}"
     return re.sub(r'(<link rel="canonical" href|<meta property="og:url" content)="' + re.escape(cu) + '"', rf'\1="{moi}"', ra)
 
 def kiem():

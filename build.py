@@ -5,6 +5,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 from PIL import Image
 from nhom import TRANG, BON
+from blog import BAI
 import dich
 sys.stdout.reconfigure(encoding="utf-8")
 R = pathlib.Path(__file__).parent; S = R/"site"; CU = R.parent/"khoithinh2-landing"/"assets"
@@ -53,7 +54,7 @@ GA = "G-D9H596G532"  # Google Analytics của cửa hàng, chỉ tải sau khi k
 CS = [("bao-mat", "Chính sách bảo mật"), ("than-thiet", "Chương trình khách hàng thân thiết"), ("bao-hanh", "Chính sách bảo hành"), ("doi-hang", "Chính sách đổi sản phẩm"), ("hau-mai", "Chế độ hậu mãi"), ("van-chuyen", "Chính sách vận chuyển và giao nhận"), ("thanh-toan", "Chính sách thanh toán")]
 DC = "159 Phạm Văn Đồng, phường Long Hoa (thị xã Hòa Thành cũ), Tây Ninh"
 HANG = "giày, dép, dây nịt, túi xách, bóp ví, balo, vali, nón, đồ chơi, đồng hồ và kẹp tóc (trừ kẹp thun)"
-CHAN_TRANG = '<footer><div class="ct-tiem"><img src="logo.svg" width="240" height="56" alt="Khôi Thịnh 2" loading="lazy"><p>' + DC + '</p><p><a href="lich-su.html">Về chúng tôi</a></p><p><button type="button" class="mo-xp">Cài đặt cookie</button></p><p>© 2026 Khôi Thịnh 2</p></div><nav class="ct-hang" aria-label="Món hàng"><ul>' + "".join(f'<li><a href="{f}.html">{t}</a></li>' for f, t, _, _ in BON) + '</ul></nav><nav aria-label="Chính sách"><ul>' + "".join(f'<li><a href="chinh-sach.html#{i}">{t}</a></li>' for i, t in CS) + "</ul></nav></footer>"
+CHAN_TRANG = '<footer><div class="ct-tiem"><img src="logo.svg" width="240" height="56" alt="Khôi Thịnh 2" loading="lazy"><p>' + DC + '</p><p><a href="lich-su.html">Về chúng tôi</a></p><p><a href="blog/">Blog</a></p><p><button type="button" class="mo-xp">Cài đặt cookie</button></p><p>© 2026 Khôi Thịnh 2</p></div><nav class="ct-hang" aria-label="Món hàng"><ul>' + "".join(f'<li><a href="{f}.html">{t}</a></li>' for f, t, _, _ in BON) + '</ul></nav><nav aria-label="Chính sách"><ul>' + "".join(f'<li><a href="chinh-sach.html#{i}">{t}</a></li>' for i, t in CS) + "</ul></nav></footer>"
 e = html.escape
 def lon(m):
     f = max(S.glob(f"img/ke-{m}-*.webp"), key=lambda p: int(p.stem.split("-")[-1])); return f"img/{f.name}", *Image.open(f).size
@@ -124,28 +125,47 @@ for k, x in {"BANDO_LD": BANDO.replace("&amp;", "&"), "KE": ke, "KIEU": kieu, "C
 for k, x in {"MAP": MAP, "URL": URL, "V": "@@V@@", "HANG": HANG, "MUC_CS": "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in CS)}.items(): cs = cs.replace(f"%%{k}%%", x)
 loi = (R/"src/404.html").read_text(encoding="utf-8")
 for k, x in {"CHAN_TRANG": CHAN_TRANG, "GHE": GHE, "DAY": DAY, "BON": bon("giay-cuoi"), "ZALO": ZALO, "BANDO": BANDO, "MAP": MAP, "V": "@@V@@"}.items(): loi = loi.replace(f"%%{k}%%", x)
+# blog: trang danh sách và từng bài (blog.py, src/blog/)
+def ngay_bai(g): return "Khôi Thịnh 2, {2}/{1}/{0}. Đọc khoảng {3}&nbsp;phút.".format(*g["ngay"].split("-"), g["phut"])
+def the_bai(g, i): return f'<li><a href="blog/{g["tep"]}">{anh(g["anh"], g["alt"], "(max-width:800px) 100vw, " + ("50vw" if i else "58vw"), i == 0)}<div><h2>{g["h1"]}</h2><p>{e(g["dan"])}</p><p class="bl-ngay">{ngay_bai(g)}</p><b>Đọc bài</b></div></a></li>'
+def ld(*x): return "\n".join('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", **d}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + "</script>" for d in x)
+def loi_di(*muc): return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i+1, "name": n, "item": f"{URL}/{d}"} for i, (n, d) in enumerate([("Khôi Thịnh 2", ""), ("Blog", "blog/"), *muc])]}
+def bai_ld(g):
+    ten = html.unescape(g["h1"]).replace("\u00a0", " "); cua = {"@type": "Organization", "name": "Khôi Thịnh 2", "url": f"{URL}/"}
+    return {"@type": "BlogPosting", "headline": ten, "description": g["desc"], "image": f"{URL}/img/og-{g['tep']}.jpg", "datePublished": g["ngay"], "dateModified": g.get("sua", g["ngay"]), "inLanguage": "vi", "mainEntityOfPage": f"{URL}/blog/{g['tep']}", "author": cua, "publisher": cua}
+CHUNG = {"CHAN_TRANG": CHAN_TRANG, "DAY": DAY, "ZALO": ZALO, "BANDO": BANDO, "MAP": MAP, "DC": DC, "SO_CUOI": str(len(CUOI)), "URL": URL, "V": "@@V@@"}
+def dien(x, o):
+    for k, y in {**o, **CHUNG}.items(): x = x.replace(f"%%{k}%%", y)
+    return re.sub(r"%%ANH:([\w-]+)\|([^%]+)%%", lambda m: anh(m[1], html.unescape(m[2]), "(max-width:800px) 100vw, 38vw"), x)
+assert [g["ngay"] for g in BAI] == sorted((g["ngay"] for g in BAI), reverse=True), "bài mới nhất phải nằm trên cùng trong blog.py"
+bl = {"blog/index": dien((R/"src/blog.html").read_text(encoding="utf-8"), {"TITLE": "Blog: cách chọn giày, thử giày | Khôi Thịnh 2", "DESC": "Bài viết của Khôi Thịnh 2, cửa hàng giày ở Tây Ninh từ năm 1996: cách chọn, cách thử và cách giữ giày.", "DUONG": "blog/", "OG": f"og-{BAI[0]['tep']}.jpg", "LD": ld(loi_di()), "CAC_BAI": "".join(the_bai(g, i) for i, g in enumerate(BAI)), "BON": bon("giay-cuoi")})}
+for g in BAI: bl[f"blog/{g['tep']}"] = dien((R/"src/blog-bai.html").read_text(encoding="utf-8"), {"THAN": (R/f"src/blog/{g['tep']}.html").read_text(encoding="utf-8").strip(), "TITLE": e(g["title"]), "DESC": e(g["desc"]), "DUONG": f"blog/{g['tep']}", "OG": f"og-{g['tep']}.jpg", "LD": ld(bai_ld(g), loi_di((html.unescape(g["h1"]).replace("\u00a0", " "), f"blog/{g['tep']}"))), "H1": g["h1"], "DAN": e(g["dan"]), "NGAY": ngay_bai(g), "ANH_DAU": anh(g["anh"], g["alt"], "(max-width:800px) 100vw, 42vw", True)})
 # mọi trang, rồi bản tiếng Anh của từng trang (dich.py + tieng_anh.py), nút đổi ngôn ngữ và thẻ báo Google hai bản là một cặp
-trang = {"index": h, **nh, "giay-cuoi": gc, "lich-su": ls, "chinh-sach": cs, "404": loi}
+trang = {"index": h, **nh, "giay-cuoi": gc, "lich-su": ls, "chinh-sach": cs, "404": loi, **bl}
 dich.nap([t for t, _ in CUOI], DIEM=DIEM, DIEM_EN=DIEM.replace(",", "."), SO_DG=SO_DG, SO_CUOI=len(CUOI))
 anh_ = {t: dich.dich(t, x, URL) for t, x in trang.items()}
 if thua := dich.kiem(): print("Câu dịch không còn dùng:", *thua, sep="\n  ")
 def ghep(t, x, en):
-    vi_, en_ = "" if t in ("index", "404") else f"{t}.html", dich.duong(t)
+    vi_, en_ = dich.vi(t), dich.duong(t)
     nn = f'<a class="nn" href="/{vi_}" hreflang="vi" lang="vi" aria-label="Tiếng Việt"><span>Tiếng Việt</span><span>VI</span></a>' if en else f'<a class="nn" href="{en_}" hreflang="en" lang="en" aria-label="English"><span>English</span><span>EN</span></a>'
     cap = "".join(f'<link rel="alternate" hreflang="{l}" href="{URL}/{d}">\n' for l, d in (("vi", vi_), ("en", en_), ("x-default", vi_)))
     x = re.sub(r'(<link rel="canonical"[^>]*>\n)', lambda m: m[1] + cap, x)
     x = re.sub(r'(<meta property="og:locale" content="[^"]*">\n)', lambda m: m[1] + f'<meta property="og:locale:alternate" content="{"vi_VN" if en else "en_US"}">\n', x)
-    return x.replace("<!--NN-->", nn)
-ra = {f"{t}.html": ghep(t, x, False) for t, x in trang.items()} | {"en/" + (f"{dich.TEP[t] or t}.html"): ghep(t, x, True) for t, x in anh_.items()}
+    x = x.replace("<!--NN-->", nn)
+    if not t.startswith("blog/"): return x
+    # trang nằm trong /blog/ thì mọi đường dẫn phải tính từ gốc
+    x = re.sub(r'srcset="[^"]*"', lambda m: re.sub(r"(?<!/)img/", "/img/", m[0]), x)
+    return re.sub(r'\b(src|href)="(?!https?:|/|#|tel:|data:)', r'\1="' + ("/en/" if en else "/"), x)
+ra = {f"{t}.html": ghep(t, x, False) for t, x in trang.items()} | {f"en/{dich.tep_en(t)}.html": ghep(t, x, True) for t, x in anh_.items()}
 moi = "".join(ra.values()); assert "%%" not in moi+css+dem, re.findall("%%.*?%%", moi+css+dem)
 # trình duyệt giữ font, css, js rất lâu: nội dung đổi thì địa chỉ phải đổi theo
 vf = hashlib.sha1("".join(sorted(set(moi))).encode()).hexdigest()[:8]; css = css.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}")
 v = hashlib.sha1((css+js+dem).encode()).hexdigest()[:8]
-(S/"en").mkdir(exist_ok=True)
+for d in ("blog", "en/blog"): (S/d).mkdir(parents=True, exist_ok=True)
 for k, x in ra.items(): (S/k).write_text(x.replace("fonts/utm-swiss.woff2", f"fonts/utm-swiss.woff2?v={vf}").replace("@@V@@", v), encoding="utf-8", newline="\n")
 (S/"do.js").write_text(dem, encoding="utf-8", newline="\n")
 (S/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n", encoding="utf-8", newline="\n")
-(S/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{URL}/{t}</loc></url>\n" for t in [p.replace("index.html", "") for p in ra if "404" not in p]) + "</urlset>\n", encoding="utf-8", newline="\n")
+(S/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{URL}/{d(t)}</loc></url>\n" for d in (dich.vi, dich.duong) for t in trang if t != "404") + "</urlset>\n", encoding="utf-8", newline="\n")
 (S/"style.css").write_text(css, encoding="utf-8", newline="\n"); (S/"app.js").write_text(js, encoding="utf-8", newline="\n")
 
 # font tiêu đề: chỉ giữ ký tự trang dùng

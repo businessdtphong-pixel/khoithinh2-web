@@ -24,6 +24,12 @@ Giày tây, giày nữ, giày bata, túi xách: chữ và ảnh nằm trong `nho
 - Nút đổi ngôn ngữ (`.nn`) nằm ở đầu mọi trang, đổi xong vẫn đứng đúng chỗ đang xem và đúng đôi đang chọn. Trang không tự đổi theo ngôn ngữ máy của khách.
 - Google biết hai bản là một nhờ thẻ `hreflang` ở đầu trang và `sitemap.xml`, đều do `build.py` ghi.
 
+## Blog
+
+- Danh sách bài ở `blog.py` (bài mới nhất nằm trên cùng), chữ từng bài ở `src/blog/<tên>.html`, khung ở `src/blog-bai.html` và `src/blog.html`. Địa chỉ là `/blog/<tên>` và `/en/blog/<tên tiếng Anh>`, đã đăng rồi thì không đổi nữa.
+- Thêm bài: thêm mục trong `blog.py`, viết tệp chữ, khai ảnh và ảnh chia sẻ (`OG_BAI`) trong `anh.py` rồi chạy `python anh.py bl`, thêm tên tiếng Anh vào `TEP` và lời dịch vào `D` trong `tieng_anh.py`, chạy `python build.py`. Sửa bài đã đăng thì ghi thêm `sua="năm-tháng-ngày"` vào mục của bài.
+- Ảnh trong bài viết tắt là `%%ANH:tên-ảnh|mô tả%%`.
+
 ## Đầu trang, link cũ, bảo mật
 
 - Dòng địa chỉ và giờ mở cửa: `GHE` trong `build.py`, giờ tự đổi bằng `src/do.js`. Ngày cửa hàng nghỉ (Tết...) ghi vào `NGHI`, ví dụ `["2027-02-06"]`, rồi build lại. Đổi giờ mở cửa thì sửa cả `GHE`, `MO`/`DONG` trong `src/do.js` và các bảng giờ trong `src/`.

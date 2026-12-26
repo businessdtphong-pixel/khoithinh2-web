@@ -75,8 +75,8 @@ const TA = document.documentElement.lang === 'en';     // trang tiếng Anh nằ
     if (o) return;
     o = document.createElement('div');
     o.className = 'xp'; o.setAttribute('role', 'region'); o.setAttribute('aria-label', TA ? 'Cookie permission' : 'Xin phép dùng cookie');
-    o.innerHTML = TA ? '<p>May Khôi Thịnh 2 use Google cookies to count page views? <a href="policies.html#cookie">Learn more</a></p><button type="button" class="nut nut-vien">No</button><button type="button" class="nut nut-vien">Agree</button>'
-      : '<p>Cho Khôi Thịnh 2 dùng cookie của Google để đếm lượt xem trang nhé? <a href="chinh-sach.html#cookie">Tìm hiểu</a></p><button type="button" class="nut nut-vien">Không</button><button type="button" class="nut nut-vien">Đồng ý</button>';
+    o.innerHTML = TA ? '<p>May Khôi Thịnh 2 use Google cookies to count page views? <a href="/en/policies.html#cookie">Learn more</a></p><button type="button" class="nut nut-vien">No</button><button type="button" class="nut nut-vien">Agree</button>'
+      : '<p>Cho Khôi Thịnh 2 dùng cookie của Google để đếm lượt xem trang nhé? <a href="/chinh-sach.html#cookie">Tìm hiểu</a></p><button type="button" class="nut nut-vien">Không</button><button type="button" class="nut nut-vien">Đồng ý</button>';
     const [k, c] = o.querySelectorAll('button');
     k.onclick = () => dong(false); c.onclick = () => dong(true);
     document.querySelector('.skip').after(o); document.body.classList.add('co-xp');

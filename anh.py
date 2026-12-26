@@ -87,6 +87,17 @@ def goc(job):
     if box: im = im.crop([round(b*s) for b, s in zip(box, im.size*2)])
     save(im, name, widths, 78); return name, im.size
 
+def og_bai(ten, f, box, chu):
+    """Ảnh khi chia sẻ link một bài blog: tựa bài bên trái, ảnh bên phải."""
+    from PIL import ImageDraw, ImageFont
+    im = Image.new("RGB", (1200, 630), "#7E0E12"); p = Image.open(G/f"{f}.jpg").convert("RGB"); p = p.crop([round(b*s) for b, s in zip(box, p.size*2)]); w = 500; h = round(p.height*w/p.width); a = round((h-630)*.55)
+    im.paste(p.resize((w, h), Image.LANCZOS).crop((0, a, w, a+630)), (1200-w, 0)); d = ImageDraw.Draw(im); co = 112; ttf = str(pathlib.Path(__file__).parent.parent/"khoithinh2-landing"/"assets"/"fonts"/"UTM-Swiss-721-Black-Condensed.ttf")
+    while max(d.textlength(c.upper(), ImageFont.truetype(ttf, co)) for c in chu) > 600: co -= 2
+    cao = round(co*1.17); y = (540-cao*len(chu))//2 + 10
+    for i, c in enumerate(chu): d.text((52, y+i*cao), c.upper(), "#FFF7EC", ImageFont.truetype(ttf, co))
+    d.text((54, 556), "khoithinh2.vn", "#FFF7EC", ImageFont.truetype(ttf, 34)); im.save(O/f"og-{ten}.jpg", quality=86)
+OG_BAI = [("chon-giay-cuoi", "cuoi-6422", (0, 0, .91, 1), ["Chọn giày cưới", "để đi tới", "bàn tiệc cuối", "vẫn êm chân"]), ("choosing-wedding-shoes", "cuoi-6422", (0, 0, .91, 1), ["Wedding shoes", "that still feel", "good at the", "last table"])]
+
 if __name__ == "__main__":
     O.mkdir(parents=True, exist_ok=True); chi = sys.argv[1:]  # vd: python anh.py ke cuoi
     jobs = [(f"goc-{m}-{i+1}", f, [560, 1000], None) for m, (_, _, fs) in GIAY.items() for i, f in enumerate(fs)]
@@ -96,11 +107,14 @@ if __name__ == "__main__":
     jobs += [("mat-tien", "shop7", [900, 2000], (0, .04, 1, .9)), ("tui", "shop0", [700, 1300], (0, .12, 1, 1))]
     jobs += [("ls-chinh-dien", "shop3", [900, 2000], (0, .1, .965, .95)), ("ls-goc-duong", "shop5", [700, 1400], (0, .13, .965, .97)), ("ls-bang-hieu", "shop8", [700, 1400], (0, .02, 1, .8)), ("ls-2024", "cu2024", [900, 1800], None), ("ls-bien-cu", "cu2024", [640, 1280], (100/2560, 270/1920, 1380/2560, 1290/1920))]
     jobs += [(f"nh-{m}", f, [700, 1400], box) for m, (f, box) in NHOM.items()]
+    jobs += [("bl-cuoi-dau", "cuoi-6422", [700, 1400], (0, 0, .91, 1)), ("bl-cuoi-chu-re", "cuoi-6452", [550, 1100], (.03, .09, .885, .89)), ("bl-cuoi-co-dau", "cuoi-6472", [550, 1100], (0, .06, 1, 1))]  # ảnh trong bài blog
     if chi: jobs = [j for j in jobs if j[0].split("-")[0] in chi]
     with ProcessPoolExecutor(6) as ex:
         a = ex.map(tach, GIAY.items() if not chi or "ke" in chi else []); b = ex.map(goc, jobs)
         for x in a: print(*x)
         for x in b: pass
+    if not chi or "bl" in chi:
+        for x in OG_BAI: og_bai(*x)
     if chi: sys.exit()
     og = Image.open(G/"shop7.jpg").convert("RGB").crop((0, 100, 2000, 1150)).resize((1200, 630), Image.LANCZOS); og.save(O/"og.jpg", quality=84)
     og = Image.open(G/"shop3.jpg").convert("RGB"); og.crop((0, 240, 2316, 1456)).resize((1200, 630), Image.LANCZOS).save(O/"og-lich-su.jpg", quality=84)
