@@ -288,6 +288,8 @@ html:has(body.trang-cs){scroll-behavior:auto}
 .bd li:first-child{grid-column:1/-1}.bd li:first-child a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:#7E0E12;color:#FFF7EC}.bd li:first-child a:focus-visible{outline-color:#fff;outline-offset:-6px}
 .bd li:first-child img{height:clamp(460px,68svh,700px);aspect-ratio:auto;object-position:50% 62%}.bd li:first-child a > div{align-self:center;padding:clamp(28px,4vw,60px) var(--le)}
 .bd li:first-child h2{font-size:clamp(2.2rem,4.3vw,4.4rem);text-wrap:balance}.bd li:first-child p{font-size:1.15rem}.bd li:first-child .bl-ngay{font-size:.94rem}.bd li:first-child a:hover b{text-decoration-thickness:3px}
+/* bài cuối đứng một mình một hàng thì nằm ngang: chữ bên trái, ảnh bên phải */
+@media (min-width:801px){.bd li:nth-child(even):last-child{grid-column:1/-1}.bd li:nth-child(even):last-child a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.bd li:nth-child(even):last-child a > div{order:-1;padding-block:0}}
 
 .trang-gc:lang(en) .cuoi-chu h1{font-size:min(7.4vw,17svh)}.nh-giay-tay:lang(en) .nh-dau h1{font-size:min(5.5vw,17svh)}.nh-giay-nu:lang(en) .nh-dau h1{font-size:min(6.7vw,17svh)}
 @media (max-width:1160px){.dau{gap:14px}.dau nav{gap:14px;font-size:.92rem}.dau .nut{padding-inline:.9em}.nn{padding-inline:.7em}.nn span{display:none}.nn span + span{display:inline}}
@@ -359,3 +361,28 @@ html:has(body.trang-cs){scroll-behavior:auto}
 @media (max-aspect-ratio:1/1){.ke{min-height:0}.doi-lon{height:auto;aspect-ratio:1200/690;margin-top:12px}}
 @media (min-width:801px) and (max-height:740px){.ke h1{font-size:min(7.4vw,12.5svh);line-height:1.16}.doi-lon{height:54svh}.tang-duoi img{max-height:12svh}.noi{padding-block:4px 12px}.mau{margin-block:.5rem}.noi .nut{min-height:44px}.tang-duoi{padding-top:8px}.tang-duoi button{gap:4px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* bài giày Tết cho bé: bảng chỗ trống ở mũi giày, hình vẽ cách đo */
+.bl-cho{background:var(--do);color:#fff;margin-top:clamp(48px,6vw,96px);padding:clamp(44px,5.6vw,88px) var(--le)}
+.bl-cho > div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px var(--le);margin-bottom:clamp(18px,2.4vw,36px)}
+.bl-cho h2{font-size:clamp(2.2rem,5vw,4.8rem)}
+.bl-cho table{width:100%;border-collapse:collapse;table-layout:fixed}
+.bl-cho th{text-align:left;font-weight:600;vertical-align:middle}.bl-cho thead th{padding:0 0 .7em;font-size:1.1rem}
+.bl-cho tbody th{width:20%;padding-right:12px;font-size:1.1rem}.bl-cho thead td{width:20%}
+.bl-cho tbody tr{border-top:1px solid #ffffff66}.bl-cho tbody td{padding:12px clamp(14px,3vw,48px) 14px 0}
+.bl-cho td b{display:inline-block;font:900 clamp(1.7rem,3vw,2.9rem)/1.1 var(--to)}
+.bl-cho td i{display:block;height:12px;background:#fff;margin-top:6px}
+.o15{width:100%}.o14{width:93.33%}.o13{width:86.67%}.o12{width:80%}.o11{width:73.33%}.o10{width:66.67%}.o07{width:46.67%}
+.bl-cho .chat i{background:none;box-shadow:inset 0 0 0 2px #fff}.bl-cho .chat span{font-weight:600;margin-left:.8em}
+.bl-cho p{text-wrap:pretty}.bl-cho-ghi{margin-top:1.6rem;max-width:62ch;line-height:1.6;text-wrap:pretty}.bl-cho-ghi a{color:#fff;font-weight:600}
+.bl-ve figure{max-width:34rem}.bl-ve svg{display:block;width:100%;height:auto;overflow:visible}
+.v-chan *{fill:none;stroke:var(--muc);stroke-width:5}.v-chan2 *{fill:var(--tuong)}
+.v-vach{stroke:var(--muc);stroke-width:6}.v-cat{stroke:var(--do);stroke-width:2;stroke-dasharray:6 5}
+.v-thuoc{fill:#fff;stroke:var(--muc);stroke-width:2}.v-ke{fill:none;stroke:var(--muc);stroke-width:1.5}.v-du{fill:var(--do);stroke:var(--muc);stroke-width:2}
+.bl-ve text{font:500 15px "Be Vietnam Pro",system-ui,sans-serif;fill:var(--muc)}.bl-ve .v-so{font-size:16px;font-weight:600}.bl-ve .v-to{font-size:18px;font-weight:600}.bl-ve .v-do{font-size:18px;font-weight:600;fill:var(--do-dam)}
+.bl-quai img{aspect-ratio:1}
+@media (min-width:801px){.bl-dau img{position:absolute;top:0;right:0;width:41.667%;height:100%;max-height:none}.bl-dau img.phai{object-position:100% 60%}}
+@media (max-width:800px){
+  .bl-cho thead td,.bl-cho tbody th{width:27%}.bl-cho tbody th,.bl-cho thead th{font-size:1rem;line-height:1.35}.bl-cho td i{height:9px}
+  .bl-cho .chat span{margin-left:.5em;font-size:.94rem}.bl-ve figure{max-width:none}.bl-ve text{font-size:16px}
+}

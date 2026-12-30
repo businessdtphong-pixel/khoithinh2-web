@@ -28,6 +28,7 @@ Giày tây, giày nữ, giày bata, túi xách: chữ và ảnh nằm trong `nho
 
 - Danh sách bài ở `blog.py` (bài mới nhất nằm trên cùng), chữ từng bài ở `src/blog/<tên>.html`, khung ở `src/blog-bai.html` và `src/blog.html`. Địa chỉ là `/blog/<tên>` và `/en/blog/<tên tiếng Anh>`, đã đăng rồi thì không đổi nữa.
 - Thêm bài: thêm mục trong `blog.py`, viết tệp chữ, khai ảnh và ảnh chia sẻ (`OG_BAI`) trong `anh.py` rồi chạy `python anh.py bl`, thêm tên tiếng Anh vào `TEP` và lời dịch vào `D` trong `tieng_anh.py`, chạy `python build.py`. Sửa bài đã đăng thì ghi thêm `sua="năm-tháng-ngày"` vào mục của bài.
+- Ảnh đầu bài bị cắt mất mép phải trên máy tính thì thêm `phai=True` vào mục của bài.
 - Ảnh trong bài viết tắt là `%%ANH:tên-ảnh|mô tả%%`.
 
 ## Đầu trang, link cũ, bảo mật

@@ -96,7 +96,8 @@ def og_bai(ten, f, box, chu):
     cao = round(co*1.17); y = (540-cao*len(chu))//2 + 10
     for i, c in enumerate(chu): d.text((52, y+i*cao), c.upper(), "#FFF7EC", ImageFont.truetype(ttf, co))
     d.text((54, 556), "khoithinh2.vn", "#FFF7EC", ImageFont.truetype(ttf, 34)); im.save(O/f"og-{ten}.jpg", quality=86)
-OG_BAI = [("chon-giay-cuoi", "cuoi-6422", (0, 0, .91, 1), ["Chọn giày cưới", "để đi tới", "bàn tiệc cuối", "vẫn êm chân"]), ("choosing-wedding-shoes", "cuoi-6422", (0, 0, .91, 1), ["Wedding shoes", "that still feel", "good at the", "last table"])]
+OG_BAI = [("giay-tet-cho-be", "pr8433-sach", (0, .035, 1, .99), ["Chọn giày", "Tết cho bé"]), ("choosing-tet-shoes-for-kids", "pr8433-sach", (0, .035, 1, .99), ["Choosing", "Tết shoes for", "your child"]),
+  ("chon-giay-cuoi", "cuoi-6422", (0, 0, .91, 1), ["Chọn giày cưới", "để đi tới", "bàn tiệc cuối", "vẫn êm chân"]), ("choosing-wedding-shoes", "cuoi-6422", (0, 0, .91, 1), ["Wedding shoes", "that still feel", "good at the", "last table"])]
 
 if __name__ == "__main__":
     O.mkdir(parents=True, exist_ok=True); chi = sys.argv[1:]  # vd: python anh.py ke cuoi
@@ -107,7 +108,8 @@ if __name__ == "__main__":
     jobs += [("mat-tien", "shop7", [900, 2000], (0, .04, 1, .9)), ("tui", "shop0", [700, 1300], (0, .12, 1, 1))]
     jobs += [("ls-chinh-dien", "shop3", [900, 2000], (0, .1, .965, .95)), ("ls-goc-duong", "shop5", [700, 1400], (0, .13, .965, .97)), ("ls-bang-hieu", "shop8", [700, 1400], (0, .02, 1, .8)), ("ls-2024", "cu2024", [900, 1800], None), ("ls-bien-cu", "cu2024", [640, 1280], (100/2560, 270/1920, 1380/2560, 1290/1920))]
     jobs += [(f"nh-{m}", f, [700, 1400], box) for m, (f, box) in NHOM.items()]
-    jobs += [("bl-cuoi-dau", "cuoi-6422", [700, 1400], (0, 0, .91, 1)), ("bl-cuoi-chu-re", "cuoi-6452", [550, 1100], (.03, .09, .885, .89)), ("bl-cuoi-co-dau", "cuoi-6472", [550, 1100], (0, .06, 1, 1))]  # ảnh trong bài blog
+    jobs += [("bl-cuoi-dau", "cuoi-6422", [700, 1400], (0, 0, .91, 1)), ("bl-cuoi-chu-re", "cuoi-6452", [550, 1100], (.03, .09, .885, .89)), ("bl-cuoi-co-dau", "cuoi-6472", [550, 1100], (0, .06, 1, 1)),
+      ("bl-be-dau", "pr8433-sach", [700, 1400], (0, .035, 1, .99)), ("bl-be-quai", "pr0574", [450, 900], (.2, .325, .5214, .5661))]  # ảnh trong bài blog
     if chi: jobs = [j for j in jobs if j[0].split("-")[0] in chi]
     with ProcessPoolExecutor(6) as ex:
         a = ex.map(tach, GIAY.items() if not chi or "ke" in chi else []); b = ex.map(goc, jobs)
